@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cek Status Pengajuan - Kabupaten Tuban</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+      /* Reset dan Base Styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f5f7fa;
+        color: #333;
+        line-height: 1.6;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header Styles */
+      header {
+        background: linear-gradient(135deg, #1a3a8f 0%, #2d5bbd 100%);
+        color: white;
+        padding: 25px 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo-container {
+        display: flex;
+        align-items: center;
+      }
+
+      .logo {
+        width: 70px;
+        height: 70px;
+        background-color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        font-weight: bold;
+        color: #1a3a8f;
+        font-size: 12px;
+        text-align: center;
+      }
+
+      .title-container h1 {
+        font-size: 22px;
+        margin-bottom: 5px;
+      }
+
+      .title-container h2 {
+        font-size: 16px;
+        font-weight: normal;
+      }
+
+      /* Navigation */
+      nav {
+        background-color: #fff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: center;
+      }
+
+      .nav-menu {
+        display: flex;
+        list-style: none;
+      }
+
+      .nav-menu li {
+        padding: 15px 25px;
+        position: relative;
+      }
+
+      .nav-menu li a {
+        text-decoration: none;
+        color: #444;
+        font-weight: 500;
+        transition: color 0.3s;
+        display: flex;
+        align-items: center;
+      }
+
+      .nav-menu li a:hover {
+        color: #1a3a8f;
+      }
+
+      .nav-menu li a::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 3px;
+        background-color: #1a3a8f;
+        transition: width 0.3s;
+      }
+
+      .nav-menu li a:hover::before {
+        width: 100%;
+      }
+
+      /* Main Content */
+      .main-content {
+        padding: 40px 0;
+        flex: 1;
+      }
+
+      .status-container {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        padding: 30px;
+        margin-bottom: 30px;
+      }
+
+      .page-header {
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #1a3a8f;
+      }
+
+      .page-header h1 {
+        color: #1a3a8f;
+        font-size: 28px;
+        margin-bottom: 5px;
+      }
+
+      .breadcrumb {
+        color: #666;
+        font-size: 14px;
+      }
+
+      .breadcrumb a {
+        color: #1a3a8f;
+        text-decoration: none;
+      }
+
+      .breadcrumb a:hover {
+        text-decoration: underline;
+      }
+
+      /* Form Card */
+      .form-card {
+        background: #f9fafc;
+        padding: 25px;
+        border-radius: 8px;
+        border-left: 4px solid #1a3a8f;
+        margin-bottom: 30px;
+      }
+
+      .form-title {
+        color: #1a3a8f;
+        font-size: 22px;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #e0e0e0;
+        display: flex;
+        align-items: center;
+      }
+
+      .form-title i {
+        margin-right: 10px;
+      }
+
+      /* Form Elements */
+      #statusForm {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .form-group label {
+        font-weight: 500;
+        color: #444;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+      }
+
+      .form-group label i {
+        margin-right: 8px;
+        color: #1a3a8f;
+      }
+
+      .form-control {
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 16px;
+        transition: border-color 0.3s;
+      }
+
+      .form-control:focus {
+        border-color: #1a3a8f;
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(26, 58, 143, 0.2);
+      }
+
+      /* CAPTCHA Container */
+      .captcha-container {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .captcha-box {
+        background: linear-gradient(135deg, #1a3a8f 0%, #2d5bbd 100%);
+        color: white;
+        padding: 12px 20px;
+        border-radius: 4px;
+        font-family: "Courier New", monospace;
+        font-size: 18px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        min-width: 120px;
+        text-align: center;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Check Status Button */
+      .check-status {
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      .btn-check {
+        background: linear-gradient(135deg, #1a3a8f 0%, #2d5bbd 100%);
+        color: white;
+        border: none;
+        padding: 14px 35px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        transition: all 0.3s;
+        box-shadow: 0 4px 8px rgba(26, 58, 143, 0.2);
+      }
+
+      .btn-check:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(26, 58, 143, 0.3);
+      }
+
+      /* Info Box */
+      .info-box {
+        background: #e8f4ff;
+        border-radius: 8px;
+        padding: 20px;
+        margin-top: 30px;
+        border-left: 4px solid #1a3a8f;
+      }
+
+      .info-box h4 {
+        color: #1a3a8f;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+      }
+
+      .info-box h4 i {
+        margin-right: 10px;
+      }
+
+      .info-box p {
+        color: #444;
+        line-height: 1.6;
+      }
+
+      /* Footer */
+      footer {
+        background-color: #1a3a8f;
+        color: white;
+        padding: 30px 0;
+        text-align: center;
+        margin-top: auto;
+      }
+
+      .footer-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .footer-logo {
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+      }
+
+      .footer-logo i {
+        margin-right: 10px;
+      }
+
+      .footer-info {
+        max-width: 600px;
+        margin-bottom: 20px;
+      }
+
+      .footer-contact {
+        margin: 15px 0;
+      }
+
+      .copyright {
+        margin-top: 20px;
+        font-size: 14px;
+        opacity: 0.8;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .header-content {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .logo-container {
+          margin-bottom: 15px;
+          justify-content: center;
+        }
+
+        .nav-menu {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .nav-menu li {
+          width: 100%;
+          text-align: center;
+        }
+
+        .status-container {
+          padding: 20px;
+        }
+
+        .captcha-container {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .captcha-box {
+          width: 100%;
+          margin-bottom: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container header-content">
+        <div class="logo-container">
+          <div class="logo-img">
+            <img src="Tubankab.png" alt="Logo Kabupaten Tuban" width="70" />
+          </div>
+          <div class="title-container">
+            <h1>SISTEM INFORMASI DOKUMEN ON-LINE KEPENDUDUKAN</h1>
+            <h2>KABUPATEN TUBAN</h2>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav>
+      <div class="container nav-container">
+        <ul class="nav-menu">
+          <li>
+            <a href="beranda.html"><i class="fas fa-concierge-bell"></i> Pelayanan</a>
+          </li>
+          <li>
+            <a href="#cek status pengajuan.html"><i class="fas fa-search"></i> Cek Status Pengajuan</a>
+          </li>
+          <li>
+            <a href="data dukung.html"><i class="fas fa-file-alt"></i> Data Dukung</a>
+          </li>
+          <li>
+            <a href="download.html"><i class="fas fa-download"></i> Download</a>
+          </li>
+          <li>
+            <a href="bantuan.html"><i class="fas fa-question-circle"></i> Bantuan</a>
+          </li>
+          <li>
+            <a href="Pendaftaran.html"><i class="fas fa-user-plus"></i> Pendaftaran Baru</a>
+          </li>
+          <li>
+            <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="container main-content">
+      <div class="status-container">
+        <div class="page-header">
+          <h1>Cek Status Pengajuan</h1>
+          <div class="breadcrumb"><a href="#">Pelegaran</a> > Cek Status Pengajuan</div>
+        </div>
+
+        <div class="form-card">
+          <h2 class="form-title"><i class="fas fa-search"></i> Cek Status Pengajuan</h2>
+
+          <form id="statusForm">
+            <div class="form-group">
+              <label for="serviceCode"><i class="fas fa-barcode"></i> Kode Pelayanan</label>
+              <input type="text" id="serviceCode" class="form-control" placeholder="Masukkan Kode Pelayanan" />
+            </div>
+
+            <div class="form-group">
+              <label for="securityAnswer"><i class="fas fa-shield-alt"></i> Pertanyaan Keamanan</label>
+              <div class="captcha-container">
+                <div class="captcha-box">9 e b f</div>
+                <input type="text" id="securityAnswer" class="form-control" placeholder="Masukkan Jawaban Anda" />
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="check-status">
+          <button class="btn-check"><i class="fas fa-search"></i> Cek Status</button>
+        </div>
+
+        <div class="info-box">
+          <h4><i class="fas fa-info-circle"></i> Informasi Penting</h4>
+          <p>
+            Pastikan Anda telah memasukkan Kode Pelayanan dan jawaban pertanyaan keamanan dengan benar. Kode Pelayanan dapat ditemukan pada tanda terima pengajuan dokumen Anda. Status pengajuan akan
+            diperbarui secara real-time setelah proses verifikasi selesai.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container footer-content">
+        <div class="footer-logo"><i class="fas fa-file-contract"></i> SIDOKU KABUPATEN TUBAN</div>
+        <div class="footer-info">Sistem Informasi Dokumen On-line Kependudukan Kabupaten Tuban - Melayani Masyarakat dengan Cepat dan Akurat</div>
+        <div class="footer-contact">
+          <p><i class="fas fa-map-marker-alt"></i> Jl. Raya Tuban No. 123, Tuban</p>
+          <p><i class="fas fa-phone"></i> (0356) 321654</p>
+          <p><i class="fas fa-envelope"></i> info@sidoku-tuban.go.id</p>
+        </div>
+        <div class="copyright">&copy; 2025 Dinas Kependudukan dan Pencatatan Sipil Kabupaten Tuban</div>
+      </div>
+    </footer>
+  </body>
+</html>

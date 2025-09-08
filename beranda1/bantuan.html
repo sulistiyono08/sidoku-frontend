@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bantuan - Kabupaten Tuban</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+      /* Reset dan Base Styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f5f7fa;
+        color: #333;
+        line-height: 1.6;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header Styles */
+      header {
+        background: linear-gradient(135deg, #1a3a8f 0%, #2d5bbd 100%);
+        color: white;
+        padding: 25px 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo-container {
+        display: flex;
+        align-items: center;
+      }
+
+      .logo {
+        width: 70px;
+        height: 70px;
+        background-color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        font-weight: bold;
+        color: #1a3a8f;
+        font-size: 12px;
+        text-align: center;
+      }
+
+      .title-container h1 {
+        font-size: 22px;
+        margin-bottom: 5px;
+      }
+
+      .title-container h2 {
+        font-size: 16px;
+        font-weight: normal;
+      }
+
+      /* Navigation */
+      nav {
+        background-color: #fff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: center;
+      }
+
+      .nav-menu {
+        display: flex;
+        list-style: none;
+      }
+
+      .nav-menu li {
+        padding: 15px 25px;
+        position: relative;
+      }
+
+      .nav-menu li a {
+        text-decoration: none;
+        color: #444;
+        font-weight: 500;
+        transition: color 0.3s;
+        display: flex;
+        align-items: center;
+      }
+
+      .nav-menu li a:hover {
+        color: #1a3a8f;
+      }
+
+      .nav-menu li a::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 3px;
+        background-color: #1a3a8f;
+        transition: width 0.3s;
+      }
+
+      .nav-menu li a:hover::before {
+        width: 100%;
+      }
+
+      /* Main Content */
+      .main-content {
+        padding: 40px 0;
+        flex: 1;
+      }
+
+      /* Page Header */
+      .page-header {
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #1a3a8f;
+      }
+
+      .page-header h1 {
+        color: #1a3a8f;
+        font-size: 28px;
+        margin-bottom: 5px;
+        display: flex;
+        align-items: center;
+      }
+
+      .page-header h1 i {
+        margin-right: 10px;
+      }
+
+      .breadcrumb {
+        color: #666;
+        font-size: 14px;
+      }
+
+      .breadcrumb a {
+        color: #1a3a8f;
+        text-decoration: none;
+      }
+
+      .breadcrumb a:hover {
+        text-decoration: underline;
+      }
+
+      /* Help Container */
+      .help-container {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        padding: 30px;
+        margin-bottom: 30px;
+      }
+
+      /* Help Categories */
+      .help-categories {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .help-category {
+        background: #f9fafc;
+        border-radius: 8px;
+        padding: 20px;
+        border-left: 4px solid #1a3a8f;
+        transition: all 0.3s;
+      }
+
+      .help-category:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .help-category h3 {
+        color: #1a3a8f;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+      }
+
+      .help-category h3 i {
+        margin-right: 10px;
+        font-size: 20px;
+      }
+
+      .help-category p {
+        color: #666;
+        margin-bottom: 15px;
+      }
+
+      .help-category ul {
+        list-style-type: none;
+        padding-left: 5px;
+      }
+
+      .help-category li {
+        padding: 8px 0;
+        display: flex;
+        align-items: center;
+      }
+
+      .help-category li::before {
+        content: "•";
+        color: #1a3a8f;
+        font-weight: bold;
+        display: inline-block;
+        width: 1em;
+        margin-right: 5px;
+      }
+
+      /* FAQ Section */
+      .faq-section {
+        margin-top: 40px;
+      }
+
+      .faq-header {
+        color: #1a3a8f;
+        font-size: 22px;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #e0e0e0;
+        display: flex;
+        align-items: center;
+      }
+
+      .faq-header i {
+        margin-right: 10px;
+      }
+
+      .faq-item {
+        margin-bottom: 20px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .faq-question {
+        background: #f0f4ff;
+        padding: 15px 20px;
+        cursor: pointer;
+        font-weight: 600;
+        color: #1a3a8f;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: background 0.3s;
+      }
+
+      .faq-question:hover {
+        background: #e0e9ff;
+      }
+
+      .faq-question i {
+        transition: transform 0.3s;
+      }
+
+      .faq-answer {
+        padding: 0 20px;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s, padding 0.3s;
+        background: white;
+      }
+
+      .faq-item.active .faq-answer {
+        max-height: 500px;
+        padding: 20px;
+      }
+
+      .faq-item.active .faq-question i {
+        transform: rotate(180deg);
+      }
+
+      /* Contact Section */
+      .contact-section {
+        background: #e8f4ff;
+        border-radius: 8px;
+        padding: 25px;
+        margin-top: 40px;
+        border-left: 4px solid #1a3a8f;
+      }
+
+      .contact-header {
+        color: #1a3a8f;
+        font-size: 22px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+      }
+
+      .contact-header i {
+        margin-right: 10px;
+      }
+
+      .contact-methods {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+      }
+
+      .contact-method {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      }
+
+      .contact-method i {
+        font-size: 32px;
+        color: #1a3a8f;
+        margin-bottom: 15px;
+      }
+
+      .contact-method h4 {
+        color: #1a3a8f;
+        margin-bottom: 10px;
+      }
+
+      .contact-method p {
+        color: #666;
+        margin-bottom: 10px;
+      }
+
+      .contact-link {
+        color: #1a3a8f;
+        text-decoration: none;
+        font-weight: 500;
+        display: inline-block;
+        margin-top: 10px;
+      }
+
+      .contact-link:hover {
+        text-decoration: underline;
+      }
+
+      /* Footer */
+      footer {
+        background-color: #1a3a8f;
+        color: white;
+        padding: 30px 0;
+        text-align: center;
+        margin-top: auto;
+      }
+
+      .footer-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .footer-logo {
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+      }
+
+      .footer-logo i {
+        margin-right: 10px;
+      }
+
+      .footer-info {
+        max-width: 600px;
+        margin-bottom: 20px;
+      }
+
+      .footer-contact {
+        margin: 15px 0;
+      }
+
+      .copyright {
+        margin-top: 20px;
+        font-size: 14px;
+        opacity: 0.8;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .header-content {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .logo-container {
+          margin-bottom: 15px;
+          justify-content: center;
+        }
+
+        .nav-menu {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .nav-menu li {
+          width: 100%;
+          text-align: center;
+        }
+
+        .help-categories {
+          grid-template-columns: 1fr;
+        }
+
+        .contact-methods {
+          grid-template-columns: 1fr;
+        }
+
+        .help-container {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container header-content">
+        <div class="logo-container">
+          <div class="logo-img">
+            <img src="Tubankab.png" alt="Logo Kabupaten Tuban" width="70" />
+          </div>
+          <div class="title-container">
+            <h1>SISTEM INFORMASI DOKUMEN ON-LINE KEPENDUDUKAN</h1>
+            <h2>KABUPATEN TUBAN</h2>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav>
+      <div class="container nav-container">
+        <ul class="nav-menu">
+          <li>
+            <a href="beranda.html"><i class="fas fa-concierge-bell"></i> Pelayanan</a>
+          </li>
+          <li>
+            <a href="cek status pengajuan.html"><i class="fas fa-search"></i> Cek Status Pengajuan</a>
+          </li>
+          <li>
+            <a href="data dukung.html"><i class="fas fa-file-alt"></i> Data Dukung</a>
+          </li>
+          <li>
+            <a href="download.html"><i class="fas fa-download"></i> Download</a>
+          </li>
+          <li>
+            <a href="bantuan.html"><i class="fas fa-question-circle"></i> Bantuan</a>
+          </li>
+          <li>
+            <a href="Pendaftaran.html"><i class="fas fa-user-plus"></i> Pendaftaran Baru</a>
+          </li>
+          <li>
+            <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="container main-content">
+      <div class="page-header">
+        <h1><i class="fas fa-question-circle"></i> Bantuan</h1>
+        <div class="breadcrumb"><a href="#">Bantuan</a> → Pusat Bantuan</div>
+      </div>
+
+      <div class="help-container">
+        <div class="help-categories">
+          <div class="help-category">
+            <h3><i class="fas fa-info-circle"></i> Informasi Umum</h3>
+            <p>Informasi dasar tentang layanan kependudukan Kabupaten Tuban</p>
+            <ul>
+              <li>Jam operasional layanan</li>
+              <li>Lokasi kantor pelayanan</li>
+              <li>Persyaratan umum</li>
+              <li>Biaya layanan</li>
+            </ul>
+          </div>
+
+          <div class="help-category">
+            <h3><i class="fas fa-file-alt"></i> Panduan Pengajuan</h3>
+            <p>Panduan lengkap untuk mengajukan dokumen kependudukan</p>
+            <ul>
+              <li>Cara mengajukan dokumen</li>
+              <li>Persyaratan khusus</li>
+              <li>Langkah-langkah pengajuan</li>
+              <li>Estimasi waktu proses</li>
+            </ul>
+          </div>
+
+          <div class="help-category">
+            <h3><i class="fas fa-search"></i> Cek Status</h3>
+            <p>Informasi tentang cara mengecek status pengajuan</p>
+            <ul>
+              <li>Cara mengecek status online</li>
+              <li>Informasi kode pelayanan</li>
+              <li>Status proses pengajuan</li>
+              <li>Notifikasi status</li>
+            </ul>
+          </div>
+
+          <div class="help-category">
+            <h3><i class="fas fa-download"></i> Unduh Dokumen</h3>
+            <p>Panduan untuk mengunduh formulir dan dokumen</p>
+            <ul>
+              <li>Formulir yang tersedia</li>
+              <li>Cara mengunduh formulir</li>
+              <li>Panduan pengisian</li>
+              <li>Format dokumen</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="faq-section">
+          <h2 class="faq-header"><i class="fas fa-comments"></i> Pertanyaan Umum (FAQ)</h2>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>Bagaimana cara mengajukan dokumen kependudukan secara online?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>Untuk mengajukan dokumen kependudukan secara online, Anda perlu:</p>
+              <ol>
+                <li>Login ke sistem dengan akun yang terdaftar</li>
+                <li>Pilih jenis layanan yang diinginkan</li>
+                <li>Isi formulir pengajuan dengan data yang valid</li>
+                <li>Unggah dokumen persyaratan yang diperlukan</li>
+                <li>Submit pengajuan dan simpan kode pelayanan yang diberikan</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>Berapa lama proses pengajuan dokumen kependudukan?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>Waktu proses bervariasi tergantung jenis dokumen:</p>
+              <ul>
+                <li>KTP-el: 7-14 hari kerja</li>
+                <li>Kartu Keluarga: 5-10 hari kerja</li>
+                <li>Akta Kelahiran: 3-7 hari kerja</li>
+                <li>Akta Kematian: 3-7 hari kerja</li>
+              </ul>
+              <p>Proses dapat lebih cepat atau lambat tergantung kelengkapan dokumen dan volume pengajuan.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>Bagaimana cara mengecek status pengajuan saya?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>Anda dapat mengecek status pengajuan dengan:</p>
+              <ol>
+                <li>Masuk ke menu "Cek Status Pengajuan"</li>
+                <li>Masukkan kode pelayanan yang Anda terima saat mengajukan</li>
+                <li>Jawab pertanyaan keamanan yang muncul</li>
+                <li>Klik "Cek Status" untuk melihat informasi terkini</li>
+              </ol>
+              <p>Anda juga akan menerima notifikasi melalui email atau SMS ketika status berubah.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>Apa yang harus dilakukan jika dokumen saya hilang atau rusak?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>Untuk dokumen hilang atau rusak:</p>
+              <ol>
+                <li>Buat laporan kehilangan di kepolisian (untuk dokumen hilang)</li>
+                <li>Siapkan dokumen pendukung yang diperlukan</li>
+                <li>Ajukan permohonan penerbitan ulang melalui sistem online</li>
+                <li>Lampirkan bukti laporan kepolisian (jika hilang) atau dokumen rusak</li>
+                <li>Tunggu proses verifikasi dan ikuti instruksi selanjutnya</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-section">
+          <h2 class="contact-header"><i class="fas fa-headset"></i> Hubungi Kami</h2>
+
+          <div class="contact-methods">
+            <div class="contact-method">
+              <i class="fas fa-phone"></i>
+              <h4>Telepon</h4>
+              <p>(0356) 321654</p>
+              <p>Senin - Jumat, 08:00 - 16:00 WIB</p>
+              <a href="tel:0356321654" class="contact-link">Hubungi Sekarang</a>
+            </div>
+
+            <div class="contact-method">
+              <i class="fas fa-envelope"></i>
+              <h4>Email</h4>
+              <p>info@sidoku-tuban.go.id</p>
+              <p>bantuan@sidoku-tuban.go.id</p>
+              <a href="mailto:info@sidoku-tuban.go.id" class="contact-link">Kirim Email</a>
+            </div>
+
+            <div class="contact-method">
+              <i class="fas fa-map-marker-alt"></i>
+              <h4>Lokasi Kantor</h4>
+              <p>Jl. Raya Tuban No. 123</p>
+              <p>Tuban, Jawa Timur</p>
+              <a href="#" class="contact-link">Lihat Peta</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container footer-content">
+        <div class="footer-logo"><i class="fas fa-file-contract"></i> SIDOKU KABUPATEN TUBAN</div>
+        <div class="footer-info">Sistem Informasi Dokumen On-line Kependudukan Kabupaten Tuban - Melayani Masyarakat dengan Cepat dan Akurat</div>
+        <div class="footer-contact">
+          <p><i class="fas fa-map-marker-alt"></i> Jl. Raya Tuban No. 123, Tuban</p>
+          <p><i class="fas fa-phone"></i> (0356) 321654</p>
+          <p><i class="fas fa-envelope"></i> info@sidoku-tuban.go.id</p>
+        </div>
+        <div class="copyright">&copy; 2025 Dinas Kependudukan dan Pencatatan Sipil Kabupaten Tuban</div>
+      </div>
+    </footer>
+
+    <script>
+      // JavaScript untuk FAQ accordion
+      document.addEventListener("DOMContentLoaded", function () {
+        const faqItems = document.querySelectorAll(".faq-item");
+
+        faqItems.forEach((item) => {
+          const question = item.querySelector(".faq-question");
+
+          question.addEventListener("click", () => {
+            // Toggle active class pada item yang diklik
+            item.classList.toggle("active");
+
+            // Tutup item lain yang terbuka
+            faqItems.forEach((otherItem) => {
+              if (otherItem !== item && otherItem.classList.contains("active")) {
+                otherItem.classList.remove("active");
+              }
+            });
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

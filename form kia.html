@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pengajuan Kartu Identitas Anak - SIDOKU Tuban</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+      /* --- CSS dasar --- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+      body {
+        background-color: #f5f7fa;
+        color: #333;
+        line-height: 1.6;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* --- Header --- */
+      header {
+        background: linear-gradient(135deg, #1a3a8f 0%, #2d5bbd 100%);
+        color: white;
+        padding: 25px 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .logo-container {
+        display: flex;
+        align-items: center;
+      }
+      .logo-img img {
+        width: 70px;
+        height: 70px;
+        margin-right: 15px;
+      }
+      .title-container h1 {
+        font-size: 22px;
+        margin-bottom: 5px;
+      }
+      .title-container h2 {
+        font-size: 16px;
+        font-weight: normal;
+      }
+
+      /* --- Navbar --- */
+      nav {
+        background-color: #fff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      .nav-container {
+        display: flex;
+        justify-content: center;
+      }
+      .nav-menu {
+        display: flex;
+        list-style: none;
+      }
+      .nav-menu li {
+        padding: 15px 25px;
+        position: relative;
+      }
+      .nav-menu li a {
+        text-decoration: none;
+        color: #444;
+        font-weight: 500;
+        transition: color 0.3s;
+        display: flex;
+        align-items: center;
+      }
+      .nav-menu li a:hover {
+        color: #1a3a8f;
+      }
+      .nav-menu li a::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 3px;
+        background-color: #1a3a8f;
+        transition: width 0.3s;
+      }
+      .nav-menu li a:hover::before {
+        width: 100%;
+      }
+
+      /* --- Footer --- */
+      footer {
+        background-color: #1a3a8f;
+        color: white;
+        padding: 30px 0;
+        text-align: center;
+        margin-top: 40px;
+      }
+      .footer-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .footer-logo {
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+      }
+      .footer-logo i {
+        margin-right: 10px;
+      }
+      .footer-info {
+        max-width: 600px;
+        margin-bottom: 20px;
+      }
+      .copyright {
+        margin-top: 20px;
+        font-size: 14px;
+        opacity: 0.8;
+      }
+
+      /* --- Form Wrapper --- */
+      .form-wrapper {
+        background: #fff;
+        padding: 30px;
+        margin: 40px auto;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+      .form-title {
+        text-align: center;
+        margin-bottom: 25px;
+        font-size: 24px;
+        color: #1a3a8f;
+        border-bottom: 2px solid #e0e0e0;
+        padding-bottom: 10px;
+      }
+      form label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 600;
+        color: #444;
+      }
+      form input,
+      form select,
+      form textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        margin-bottom: 18px;
+        font-size: 14px;
+        transition: all 0.3s ease;
+      }
+      form input:focus,
+      form select:focus,
+      form textarea:focus {
+        outline: none;
+        border-color: #1a3a8f;
+        box-shadow: 0 0 6px rgba(26, 58, 143, 0.3);
+      }
+
+      /* --- Buttons --- */
+      .form-navigation {
+        margin-top: 20px;
+        display: flex;
+        justify-content: space-between;
+      }
+      #prevBtn,
+      #nextBtn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        font-size: 15px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      #prevBtn {
+        background: #ccc;
+        color: #333;
+      }
+      #nextBtn {
+        background: #28a745;
+        color: #fff;
+      }
+      .btn-submit {
+        display: inline-block;
+        background: linear-gradient(135deg, #1a3a8f, #2d5bbd);
+        color: #fff;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        transition: all 0.3s;
+      }
+      .btn-submit:hover {
+        background: linear-gradient(135deg, #14307a, #244b9b);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+      }
+
+      /* --- Step Form --- */
+      .form-step {
+        display: none;
+      }
+      .form-step.active {
+        display: block;
+      }
+
+      /* --- Progress Bar --- */
+      .progressbar {
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+        margin: 30px 0 40px;
+        counter-reset: step;
+      }
+      .progressbar::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        transform: translateY(-50%);
+        height: 4px;
+        width: 100%;
+        background-color: #e0e0e0;
+        z-index: -1;
+        border-radius: 2px;
+      }
+      .progress-step {
+        width: 40px;
+        height: 40px;
+        background-color: #e0e0e0;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: 600;
+        color: #777;
+        position: relative;
+        transition: 0.4s;
+      }
+      .progress-step::before {
+        counter-increment: step;
+        content: counter(step);
+      }
+      .progress-step::after {
+        content: attr(data-title);
+        position: absolute;
+        top: 55px;
+        font-size: 13px;
+        color: #555;
+        font-weight: 500;
+      }
+      .progress-step.active {
+        background: linear-gradient(135deg, #1a3a8f, #2d5bbd);
+        color: #fff;
+        box-shadow: 0 0 12px rgba(26, 58, 143, 0.4);
+      }
+      .progress-step.completed {
+        background: #28a745;
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container header-content">
+        <div class="logo-container">
+          <div class="logo-img">
+            <img src="img/Tubankab.png" alt="Logo Kabupaten Tuban" />
+          </div>
+          <div class="title-container">
+            <h1>SISTEM INFORMASI DOKUMEN ON-LINE KEPENDUDUKAN</h1>
+            <h2>KABUPATEN TUBAN</h2>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navbar -->
+    <nav>
+      <div class="container nav-container">
+        <ul class="nav-menu">
+          <li>
+            <a href="beranda.html"><i class="fas fa-home"></i> Beranda</a>
+          </li>
+          <li>
+            <a href="pendaftaran.html"><i class="fas fa-user-plus"></i> Form Pendaftaran</a>
+          </li>
+          <li>
+            <a href="kia.html" class="active"><i class="fas fa-id-card"></i> KIA</a>
+          </li>
+          <li>
+            <a href="cek-status.html"><i class="fas fa-search"></i> Cek Status</a>
+          </li>
+          <li>
+            <a href="bantuan.html"><i class="fas fa-question-circle"></i> Bantuan</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Form -->
+    <main class="container">
+      <div class="form-wrapper">
+        <h2 class="form-title"><i class="fas fa-id-card"></i> Form Pengajuan Kartu Identitas Anak (KIA)</h2>
+
+        <!-- Progress Bar -->
+        <div class="progressbar">
+          <div class="progress-step active" data-title="Anak"></div>
+          <div class="progress-step" data-title="Orang Tua"></div>
+          <div class="progress-step" data-title="Dokumen"></div>
+        </div>
+
+        <form id="multiStepForm">
+          <!-- Step 1: Data Anak -->
+          <div class="form-step active">
+            <h3>Data Anak</h3>
+            <label for="namaAnak">Nama Lengkap Anak</label>
+            <input type="text" id="namaAnak" name="namaAnak" required />
+            <label for="nikAnak">NIK Anak</label>
+            <input type="text" id="nikAnak" name="nikAnak" required />
+            <label for="jkAnak">Jenis Kelamin</label>
+            <select id="jkAnak" name="jkAnak" required>
+              <option value="">-- Pilih Jenis Kelamin --</option>
+              <option value="laki-laki">Laki-laki</option>
+              <option value="perempuan">Perempuan</option>
+            </select>
+            <label for="tempatLahir">Tempat Lahir</label>
+            <input type="text" id="tempatLahir" name="tempatLahir" />
+            <label for="tglLahir">Tanggal Lahir</label>
+            <input type="date" id="tglLahir" name="tglLahir" />
+            <label for="alamatAnak">Alamat</label>
+            <input type="text" id="alamatAnak" name="alamatAnak" />
+          </div>
+
+          <!-- Step 2: Data Orang Tua -->
+          <div class="form-step">
+            <h3>Data Orang Tua</h3>
+            <label for="namaAyah">Nama Ayah</label>
+            <input type="text" id="namaAyah" name="namaAyah" />
+            <label for="nikAyah">NIK Ayah</label>
+            <input type="text" id="nikAyah" name="nikAyah" />
+            <label for="namaIbu">Nama Ibu</label>
+            <input type="text" id="namaIbu" name="namaIbu" />
+            <label for="nikIbu">NIK Ibu</label>
+            <input type="text" id="nikIbu" name="nikIbu" />
+          </div>
+
+          <!-- Step 3: Upload Dokumen -->
+          <div class="form-step">
+            <h3>Upload Dokumen Pendukung</h3>
+            <label for="uploadKK">Kartu Keluarga (KK)</label>
+            <input type="file" id="uploadKK" name="uploadKK" accept=".jpg,.jpeg,.png,.pdf" />
+            <label for="uploadAkta">Akta Kelahiran Anak</label>
+            <input type="file" id="uploadAkta" name="uploadAkta" accept=".jpg,.jpeg,.png,.pdf" />
+            <label for="uploadPasFoto">Pas Foto Anak (2x3)</label>
+            <input type="file" id="uploadPasFoto" name="uploadPasFoto" accept=".jpg,.jpeg,.png" />
+            <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Ajukan Permohonan</button>
+          </div>
+
+          <!-- Navigation -->
+          <div class="form-navigation">
+            <button type="button" id="prevBtn">Previous</button>
+            <button type="button" id="nextBtn">Next</button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container footer-content">
+        <div class="footer-logo"><i class="fas fa-file-contract"></i> SIDOKU KABUPATEN TUBAN</div>
+        <div class="footer-info">Sistem Informasi Dokumen On-line Kependudukan Kabupaten Tuban - Melayani Masyarakat dengan Cepat dan Akurat</div>
+        <div class="footer-contact">
+          <p><i class="fas fa-map-marker-alt"></i> Jl. Raya Tuban No. 123, Tuban</p>
+          <p><i class="fas fa-phone"></i> (0356) 321654</p>
+          <p><i class="fas fa-envelope"></i> info@sidoku-tuban.go.id</p>
+        </div>
+        <div class="copyright">&copy; 2025 Dinas Kependudukan dan Pencatatan Sipil Kabupaten Tuban</div>
+      </div>
+    </footer>
+
+    <script>
+      const formSteps = document.querySelectorAll(".form-step");
+      const nextBtn = document.getElementById("nextBtn");
+      const prevBtn = document.getElementById("prevBtn");
+      const progressSteps = document.querySelectorAll(".progress-step");
+
+      let formStepIndex = 0;
+
+      function updateFormSteps() {
+        formSteps.forEach((step, idx) => {
+          step.classList.toggle("active", idx === formStepIndex);
+        });
+
+        progressSteps.forEach((step, idx) => {
+          step.classList.remove("active", "completed");
+          if (idx < formStepIndex) step.classList.add("completed");
+          if (idx === formStepIndex) step.classList.add("active");
+        });
+
+        prevBtn.style.display = formStepIndex === 0 ? "none" : "inline-block";
+        nextBtn.style.display = formStepIndex === formSteps.length - 1 ? "none" : "inline-block";
+      }
+
+      nextBtn.addEventListener("click", () => {
+        if (formStepIndex < formSteps.length - 1) {
+          formStepIndex++;
+          updateFormSteps();
+        }
+      });
+
+      prevBtn.addEventListener("click", () => {
+        if (formStepIndex > 0) {
+          formStepIndex--;
+          updateFormSteps();
+        }
+      });
+
+      updateFormSteps();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Kabupaten Tuban</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+      /* Reset dan Base Styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f5f7fa;
+        color: #333;
+        line-height: 1.6;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header Styles */
+      header {
+        background: linear-gradient(135deg, #1a3a8f 0%, #2d5bbd 100%);
+        color: white;
+        padding: 25px 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo-container {
+        display: flex;
+        align-items: center;
+      }
+
+      .logo {
+        width: 70px;
+        height: 70px;
+        background-color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        font-weight: bold;
+        color: #1a3a8f;
+        font-size: 12px;
+        text-align: center;
+      }
+
+      .title-container h1 {
+        font-size: 22px;
+        margin-bottom: 5px;
+      }
+
+      .title-container h2 {
+        font-size: 16px;
+        font-weight: normal;
+      }
+
+      /* Navigation */
+      nav {
+        background-color: #fff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: center;
+      }
+
+      .nav-menu {
+        display: flex;
+        list-style: none;
+      }
+
+      .nav-menu li {
+        padding: 15px 25px;
+        position: relative;
+      }
+
+      .nav-menu li a {
+        text-decoration: none;
+        color: #444;
+        font-weight: 500;
+        transition: color 0.3s;
+        display: flex;
+        align-items: center;
+      }
+
+      .nav-menu li a:hover {
+        color: #1a3a8f;
+      }
+
+      .nav-menu li a::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 3px;
+        background-color: #1a3a8f;
+        transition: width 0.3s;
+      }
+
+      .nav-menu li a:hover::before {
+        width: 100%;
+      }
+
+      /* Main Content */
+      .main-content {
+        padding: 40px 0;
+        flex: 1;
+      }
+
+      /* Page Header */
+      .page-header {
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #1a3a8f;
+      }
+
+      .page-header h1 {
+        color: #1a3a8f;
+        font-size: 28px;
+        margin-bottom: 5px;
+        display: flex;
+        align-items: center;
+      }
+
+      .page-header h1 i {
+        margin-right: 10px;
+      }
+
+      .breadcrumb {
+        color: #666;
+        font-size: 14px;
+      }
+
+      .breadcrumb a {
+        color: #1a3a8f;
+        text-decoration: none;
+      }
+
+      .breadcrumb a:hover {
+        text-decoration: underline;
+      }
+
+      /* Login Container */
+      .login-container {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        padding: 30px;
+        margin-bottom: 30px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .login-header {
+        text-align: center;
+        margin-bottom: 30px;
+        width: 100%;
+      }
+
+      .login-header h2 {
+        color: #1a3a8f;
+        font-size: 24px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #e0e0e0;
+      }
+
+      .login-subtitle {
+        color: #666;
+        font-size: 16px;
+        margin-top: 10px;
+      }
+
+      /* Login Form */
+      #loginForm {
+        width: 100%;
+        max-width: 500px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .form-group label {
+        font-weight: 500;
+        color: #444;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+      }
+
+      .form-group label i {
+        margin-right: 8px;
+        color: #1a3a8f;
+      }
+
+      .form-group input {
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 16px;
+        transition: border-color 0.3s;
+      }
+
+      .form-group input:focus {
+        border-color: #1a3a8f;
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(26, 58, 143, 0.2);
+      }
+
+      .input-hint {
+        font-size: 13px;
+        color: #666;
+        margin-top: 5px;
+      }
+
+      /* Security Question */
+      .security-question {
+        background: #f9fafc;
+        padding: 20px;
+        border-radius: 8px;
+        border-left: 4px solid #1a3a8f;
+        margin-top: 20px;
+        width: 100%;
+      }
+
+      .security-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+        color: #1a3a8f;
+        font-weight: 500;
+      }
+
+      .security-header i {
+        margin-right: 10px;
+      }
+
+      .captcha-container {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 15px;
+      }
+
+      .captcha-box {
+        background: linear-gradient(135deg, #1a3a8f 0%, #2d5bbd 100%);
+        color: white;
+        padding: 12px 20px;
+        border-radius: 4px;
+        font-family: "Courier New", monospace;
+        font-size: 18px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        min-width: 120px;
+        text-align: center;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Login Options */
+      .login-options {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 20px;
+        width: 100%;
+      }
+
+      .forgot-password {
+        color: #1a3a8f;
+        text-decoration: none;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+      }
+
+      .forgot-password:hover {
+        text-decoration: underline;
+      }
+
+      .forgot-password i {
+        margin-right: 5px;
+      }
+
+      .btn {
+        padding: 14px 30px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+      }
+
+      .btn-login {
+        background: linear-gradient(135deg, #1a3a8f 0%, #2d5bbd 100%);
+        color: white;
+        box-shadow: 0 4px 8px rgba(26, 58, 143, 0.2);
+      }
+
+      .btn-login:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(26, 58, 143, 0.3);
+      }
+
+      .btn-login i {
+        margin-right: 8px;
+      }
+
+      /* Register Link */
+      .register-link {
+        text-align: center;
+        margin-top: 25px;
+        width: 100%;
+        padding-top: 20px;
+        border-top: 1px solid #eee;
+      }
+
+      .register-link p {
+        color: #666;
+        margin-bottom: 10px;
+      }
+
+      .btn-register {
+        background: #f0f4ff;
+        color: #1a3a8f;
+        border: 1px solid #d0d9ff;
+        padding: 12px 25px;
+      }
+
+      .btn-register:hover {
+        background: #e0e9ff;
+        transform: translateY(-2px);
+      }
+
+      /* Footer */
+      footer {
+        background-color: #1a3a8f;
+        color: white;
+        padding: 30px 0;
+        text-align: center;
+        margin-top: auto;
+      }
+
+      .footer-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .footer-logo {
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+      }
+
+      .footer-logo i {
+        margin-right: 10px;
+      }
+
+      .footer-info {
+        max-width: 600px;
+        margin-bottom: 20px;
+      }
+
+      .footer-contact {
+        margin: 15px 0;
+      }
+
+      .copyright {
+        margin-top: 20px;
+        font-size: 14px;
+        opacity: 0.8;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .header-content {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .logo-container {
+          margin-bottom: 15px;
+          justify-content: center;
+        }
+
+        .nav-menu {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .nav-menu li {
+          width: 100%;
+          text-align: center;
+        }
+
+        .login-container {
+          padding: 20px;
+        }
+
+        .login-options {
+          flex-direction: column;
+          gap: 15px;
+          align-items: stretch;
+        }
+
+        .forgot-password {
+          justify-content: center;
+        }
+
+        .btn {
+          width: 100%;
+          justify-content: center;
+        }
+
+        .captcha-container {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .captcha-box {
+          width: 100%;
+          margin-bottom: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container header-content">
+        <div class="logo-container">
+          <div class="logo-img">
+            <img src="Tubankab.png" alt="Logo Kabupaten Tuban" width="70" />
+          </div>
+          <div class="title-container">
+            <h1>SISTEM INFORMASI DOKUMEN ON-LINE KEPENDUDUKAN</h1>
+            <h2>KABUPATEN TUBAN</h2>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav>
+      <div class="container nav-container">
+        <ul class="nav-menu">
+          <li>
+            <a href="beranda.html"><i class="fas fa-concierge-bell"></i> Pelayanan</a>
+          </li>
+          <li>
+            <a href="cek status pengajuan.html"><i class="fas fa-search"></i> Cek Status Pengajuan</a>
+          </li>
+          <li>
+            <a href="data dukung.html"><i class="fas fa-file-alt"></i> Data Dukung</a>
+          </li>
+          <li>
+            <a href="download.html"><i class="fas fa-download"></i> Download</a>
+          </li>
+          <li>
+            <a href="bantuan.html"><i class="fas fa-question-circle"></i> Bantuan</a>
+          </li>
+          <li>
+            <a href="Pendaftaran.html"><i class="fas fa-user-plus"></i> Pendaftaran Baru</a>
+          </li>
+          <li>
+            <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="container main-content">
+      <div class="page-header">
+        <h1><i class="fas fa-sign-in-alt"></i> Login Pelapor</h1>
+        <div class="breadcrumb"><a href="#">Pelayanan</a> → Login Pelapor</div>
+      </div>
+
+      <div class="login-container">
+        <div class="login-header">
+          <h2>Silahkan Login Untuk Mengakses SIDOKU</h2>
+          <p class="login-subtitle">Masukkan informasi akun Anda untuk mengakses layanan kependudukan</p>
+        </div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="nik"><i class="fas fa-id-card"></i> Nomor Induk Kependudukan (NIK)</label>
+            <input type="text" id="nik" placeholder="Masukkan NIK Anda" required />
+            <p class="input-hint">Masukkan 16 digit NIK Anda</p>
+          </div>
+
+          <div class="form-group">
+            <label for="password"><i class="fas fa-lock"></i> Kata Sandi</label>
+            <input type="password" id="password" placeholder="Masukkan Kata Sandi Anda" required />
+            <p class="input-hint">Masukkan kata sandi yang Anda buat saat pendaftaran</p>
+          </div>
+
+          <div class="security-question">
+            <div class="security-header">
+              <i class="fas fa-shield-alt"></i>
+              <span>Pertanyaan Keamanan</span>
+            </div>
+
+            <div class="captcha-container">
+              <div class="captcha-box">n_p_me</div>
+              <input type="text" id="securityAnswer" class="form-control" placeholder="Masukkan Jawaban Anda" required />
+            </div>
+          </div>
+
+          <div class="login-options">
+            <a href="#" class="forgot-password"> <i class="fas fa-key"></i> Lupa Kata Sandi? </a>
+
+            <button type="submit" class="btn btn-login"><i class="fas fa-sign-in-alt"></i> Login</button>
+          </div>
+        </form>
+
+        <div class="register-link">
+          <p>Belum mempunyai akun? Daftar sekarang untuk mengakses layanan</p>
+          <a href="#" class="btn btn-register"> <i class="fas fa-user-plus"></i> Daftar Akun Baru </a>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container footer-content">
+        <div class="footer-logo"><i class="fas fa-file-contract"></i> SIDOKU KABUPATEN TUBAN</div>
+        <div class="footer-info">Sistem Informasi Dokumen On-line Kependudukan Kabupaten Tuban - Melayani Masyarakat dengan Cepat dan Akurat</div>
+        <div class="footer-contact">
+          <p><i class="fas fa-map-marker-alt"></i> Jl. Raya Tuban No. 123, Tuban</p>
+          <p><i class="fas fa-phone"></i> (0356) 321654</p>
+          <p><i class="fas fa-envelope"></i> info@sidoku-tuban.go.id</p>
+        </div>
+        <div class="copyright">&copy; 2025 Dinas Kependudukan dan Pencatatan Sipil Kabupaten Tuban</div>
+      </div>
+    </footer>
+
+    <script>
+      // JavaScript untuk validasi form login
+      document.addEventListener("DOMContentLoaded", function () {
+        const loginForm = document.getElementById("loginForm");
+
+        loginForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          // Validasi NIK (16 digit)
+          const nik = document.getElementById("nik").value;
+          if (nik.length !== 16 || isNaN(nik)) {
+            alert("NIK harus terdiri dari 16 digit angka");
+            return;
+          }
+
+          // Validasi kata sandi (minimal 6 karakter)
+          const password = document.getElementById("password").value;
+          if (password.length < 6) {
+            alert("Kata sandi harus terdiri dari minimal 6 karakter");
+            return;
+          }
+
+          // Validasi pertanyaan keamanan
+          const securityAnswer = document.getElementById("securityAnswer").value;
+          if (securityAnswer.trim() === "") {
+            alert("Harap jawab pertanyaan keamanan");
+            return;
+          }
+
+          // Jika semua validasi berhasil
+          alert("Login berhasil! Anda akan diarahkan ke halaman utama.");
+          loginForm.reset();
+
+          // Simulasi redirect (dalam aplikasi nyata akan diarahkan ke halaman dashboard)
+          setTimeout(function () {
+            window.location.href = "#";
+          }, 1000);
+        });
+
+        // Fungsi untuk mengganti pertanyaan keamanan
+        const changeQuestion = function () {
+          const questions = ["n_p_me", "a_b_cd", "x_y_z1", "1_2_34", "p_q_rs"];
+
+          const randomQuestion = questions[Math.floor(Math.random() * questions.length)];
+          document.querySelector(".captcha-box").textContent = randomQuestion;
+        };
+
+        // Event listener untuk pertanyaan keamanan (jika ada tombol ganti)
+        document.querySelector(".captcha-box").addEventListener("click", changeQuestion);
+      });
+    </script>
+  </body>
+</html>

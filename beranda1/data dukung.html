@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Dukung - Kabupaten Tuban</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+      /* Reset dan Base Styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f5f7fa;
+        color: #333;
+        line-height: 1.6;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header Styles */
+      header {
+        background: linear-gradient(135deg, #1a3a8f 0%, #2d5bbd 100%);
+        color: white;
+        padding: 25px 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo-container {
+        display: flex;
+        align-items: center;
+      }
+
+      .logo {
+        width: 70px;
+        height: 70px;
+        background-color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        font-weight: bold;
+        color: #1a3a8f;
+        font-size: 12px;
+        text-align: center;
+      }
+
+      .title-container h1 {
+        font-size: 22px;
+        margin-bottom: 5px;
+      }
+
+      .title-container h2 {
+        font-size: 16px;
+        font-weight: normal;
+      }
+
+      /* Navigation */
+      nav {
+        background-color: #fff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: center;
+      }
+
+      .nav-menu {
+        display: flex;
+        list-style: none;
+      }
+
+      .nav-menu li {
+        padding: 15px 25px;
+        position: relative;
+      }
+
+      .nav-menu li a {
+        text-decoration: none;
+        color: #444;
+        font-weight: 500;
+        transition: color 0.3s;
+        display: flex;
+        align-items: center;
+      }
+
+      .nav-menu li a:hover {
+        color: #1a3a8f;
+      }
+
+      .nav-menu li a::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 3px;
+        background-color: #1a3a8f;
+        transition: width 0.3s;
+      }
+
+      .nav-menu li a:hover::before {
+        width: 100%;
+      }
+
+      /* Main Content */
+      .main-content {
+        padding: 40px 0;
+        flex: 1;
+      }
+
+      /* Page Header */
+      .page-header {
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #1a3a8f;
+      }
+
+      .page-header h1 {
+        color: #1a3a8f;
+        font-size: 28px;
+        margin-bottom: 5px;
+      }
+
+      .breadcrumb {
+        color: #666;
+        font-size: 14px;
+      }
+
+      .breadcrumb a {
+        color: #1a3a8f;
+        text-decoration: none;
+      }
+
+      .breadcrumb a:hover {
+        text-decoration: underline;
+      }
+
+      /* Data Card */
+      .data-card {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        padding: 30px;
+        margin-bottom: 30px;
+      }
+
+      .data-header {
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #e0e0e0;
+      }
+
+      .data-header h2 {
+        color: #1a3a8f;
+        font-size: 24px;
+        display: flex;
+        align-items: center;
+      }
+
+      .data-header h2 i {
+        margin-right: 10px;
+      }
+
+      /* Filter Section */
+      .filter-section {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 30px;
+      }
+
+      .filter-btn {
+        background: #f0f4ff;
+        border: 1px solid #d0d9ff;
+        padding: 10px 15px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        color: #1a3a8f;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+      }
+
+      .filter-btn i {
+        margin-right: 8px;
+      }
+
+      .filter-btn:hover {
+        background: #e0e9ff;
+        transform: translateY(-2px);
+      }
+
+      .filter-btn.active {
+        background: linear-gradient(135deg, #1a3a8f 0%, #2d5bbd 100%);
+        color: white;
+        border-color: #1a3a8f;
+      }
+
+      /* Data Category */
+      .data-category {
+        margin-bottom: 30px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        overflow: hidden;
+        transition: all 0.3s;
+      }
+
+      .data-category:hover {
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .category-header {
+        background: linear-gradient(135deg, #1a3a8f 0%, #2d5bbd 100%);
+        color: white;
+        padding: 15px 20px;
+        display: flex;
+        align-items: center;
+      }
+
+      .category-header i {
+        font-size: 20px;
+        margin-right: 10px;
+      }
+
+      .category-header h3 {
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      /* Requirement Section */
+      .requirement-section {
+        padding: 20px;
+        background: #f9fafc;
+      }
+
+      .requirement-section h4 {
+        color: #1a3a8f;
+        margin: 20px 0 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #e0e0e0;
+        font-size: 16px;
+      }
+
+      .requirement-section h4:first-child {
+        margin-top: 0;
+      }
+
+      .requirement-section ol {
+        padding-left: 20px;
+        margin-bottom: 20px;
+      }
+
+      .requirement-section li {
+        margin-bottom: 10px;
+        line-height: 1.6;
+      }
+
+      /* Note Box */
+      .note-box {
+        background: #e8f4ff;
+        border-left: 4px solid #1a3a8f;
+        padding: 15px;
+        margin: 20px 0;
+        border-radius: 4px;
+      }
+
+      .note-box p {
+        color: #1a3a8f;
+        font-weight: 500;
+        margin: 0;
+      }
+
+      /* Footer */
+      footer {
+        background-color: #1a3a8f;
+        color: white;
+        padding: 30px 0;
+        text-align: center;
+        margin-top: auto;
+      }
+
+      .footer-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .footer-logo {
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+      }
+
+      .footer-logo i {
+        margin-right: 10px;
+      }
+
+      .footer-info {
+        max-width: 600px;
+        margin-bottom: 20px;
+      }
+
+      .footer-contact {
+        margin: 15px 0;
+      }
+
+      .copyright {
+        margin-top: 20px;
+        font-size: 14px;
+        opacity: 0.8;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .header-content {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .logo-container {
+          margin-bottom: 15px;
+          justify-content: center;
+        }
+
+        .nav-menu {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .nav-menu li {
+          width: 100%;
+          text-align: center;
+        }
+
+        .filter-section {
+          flex-direction: column;
+        }
+
+        .filter-btn {
+          width: 100%;
+          justify-content: center;
+        }
+
+        .data-card {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container header-content">
+        <div class="logo-container">
+          <div class="logo-img">
+            <img src="Tubankab.png" alt="Logo Kabupaten Tuban" width="70" />
+          </div>
+          <div class="title-container">
+            <h1>SISTEM INFORMASI DOKUMEN ON-LINE KEPENDUDUKAN</h1>
+            <h2>KABUPATEN TUBAN</h2>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav>
+      <div class="container nav-container">
+        <ul class="nav-menu">
+          <li>
+            <a href="beranda.html"><i class="fas fa-concierge-bell"></i> Pelayanan</a>
+          </li>
+          <li>
+            <a href="cek status pengajuan.html"><i class="fas fa-search"></i> Cek Status Pengajuan</a>
+          </li>
+          <li>
+            <a href="data dukung.html"><i class="fas fa-file-alt"></i> Data Dukung</a>
+          </li>
+          <li>
+            <a href="download.html"><i class="fas fa-download"></i> Download</a>
+          </li>
+          <li>
+            <a href="bantuan.html"><i class="fas fa-question-circle"></i> Bantuan</a>
+          </li>
+          <li>
+            <a href="Pendaftaran.html"><i class="fas fa-user-plus"></i> Pendaftaran Baru</a>
+          </li>
+          <li>
+            <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="container main-content">
+      <div class="page-header">
+        <h1>Data Dukung</h1>
+        <div class="breadcrumb"><a href="#">Data Dukung</a> → Data Dukung</div>
+      </div>
+
+      <div class="data-card">
+        <div class="data-header">
+          <h2><i class="fas fa-file-alt"></i> Data Dukung</h2>
+        </div>
+
+        <div class="filter-section">
+          <button class="filter-btn active" data-filter="all"><i class="fas fa-layer-group"></i> Tampilkan Semua</button>
+          <button class="filter-btn" data-filter="akta-kelahiran"><i class="fas fa-baby"></i> Akta Kelahiran</button>
+          <button class="filter-btn" data-filter="akta-kematian"><i class="fas fa-cross"></i> Akta Kematian</button>
+          <button class="filter-btn" data-filter="ktp"><i class="fas fa-id-card"></i> KTP</button>
+          <button class="filter-btn" data-filter="kartu-keluarga"><i class="fas fa-house-user"></i> Kartu Keluarga</button>
+          <button class="filter-btn" data-filter="kartu-identitas-anak"><i class="fas fa-children"></i> Kartu Identitas Anak</button>
+          <button class="filter-btn" data-filter="pindah-keluar"><i class="fas fa-sign-out-alt"></i> Pindah Keluar</button>
+          <button class="filter-btn" data-filter="pindah-masuk"><i class="fas fa-sign-in-alt"></i> Pindah Masuk</button>
+          <button class="filter-btn" data-filter="sinkronisasi-data"><i class="fas fa-arrows-rotate"></i> Sinkronisasi Data</button>
+          <button class="filter-btn" data-filter="akta-cerai-dan-akta-kawin"><i class="fas fa-user-friends"></i> Akta Cerai dan Akta Kawin</button>
+        </div>
+
+        <!-- Akta Kelahiran -->
+        <div class="data-category" data-category="akta-kelahiran">
+          <div class="category-header">
+            <i class="fas fa-baby"></i>
+            <h3>Akta Kelahiran</h3>
+          </div>
+
+          <div class="requirement-section">
+            <h4>Pendaftaran Kelahiran WNI Dalam Wilayah NKRI</h4>
+            <ol type="a">
+              <li>
+                Surat keterangan kelahiran yang diterbitkan oleh kepala desa/lurah/kepala dusun/kelurahan/doktor/bidan atau surat keterangan kelahiran dari nakhoda kapal/t pilot yang menerbitkan, atau
+                dari direktur rumah sakit/tempat ibadah, atau dari perwakilan RI, serta surat keterangan kelahiran dari lembaga sosial.
+              </li>
+              <li>Bukti riwayat kelahiran dari orang tua/keluarga atau laporan kelahiran dari saksi.</li>
+              <li>Kartu Keluarga dimana pencatatan terakhir dilakukan atau akan dilakukan.</li>
+              <li>Berita acara dari laporan kelahiran yang dibuat oleh pihak yang berwenang atau lingkungan setempat.</li>
+              <li>Penduduk dapat membuat SPTJM keterangan bahwa dengan 2 (dua) orang saksi, bahwa tidak memiliki persyaratan sebagaimana huruf a.</li>
+              <li>Penduduk dapat membuat SPTJM keterangan bahwa karena suatu pertimbangan tertentu dengan 2 (dua) orang saksi, bahwa tidak memiliki persyaratan sebagaimana huruf a.</li>
+            </ol>
+
+            <div class="note-box">
+              <p>Catatan: Untuk pendaftaran online/Daring, persyaratan yang discan/upload untuk diunggah harus aslinya.</p>
+            </div>
+
+            <h4>Pendaftaran Kelahiran WNA</h4>
+            <ol type="a">
+              <li>
+                Surat keterangan kelahiran yang diterbitkan oleh kepala desa/lurah/kepala dusun/kelurahan/doktor/bidan, atau surat keterangan kelahiran dari nakhoda kapal/t pilot yang menerbitkan,
+                atau dari direktur rumah sakit/tempat ibadah, atau dari perwakilan RI, serta surat keterangan kelahiran dari lembaga sosial.
+              </li>
+              <li>Bukti riwayat kelahiran dari orang tua/keluarga atau laporan kelahiran dari saksi.</li>
+              <li>Dokumen Perjalanan.</li>
+              <li>KTP-el orang tua atau kartu identitas lain yang berlaku atau kartu identitas lain yang terdaftar atau visa keimigrasian.</li>
+              <li>Orang dapat membuat SPTJM keterangan bahwa dengan 2 (dua) orang saksi, bahwa tidak memiliki persyaratan sebagaimana huruf a.</li>
+              <li>Orang dapat membuat SPTJM keterangan bahwa karena suatu pertimbangan tertentu dengan 2 (dua) orang saksi, bahwa tidak memiliki persyaratan sebagaimana huruf a.</li>
+            </ol>
+
+            <div class="note-box">
+              <p>Catatan: Untuk pendaftaran online/Daring, persyaratan yang discan/upload untuk diunggah harus aslinya.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Akta Kematian -->
+        <div class="data-category" data-category="akta-kematian">
+          <div class="category-header">
+            <i class="fas fa-cross"></i>
+            <h3>Akta Kematian</h3>
+          </div>
+
+          <div class="requirement-section">
+            <h4>Pendaftaran Kematian Dalam Wilayah NKRI</h4>
+            <ol type="a">
+              <li>
+                Surat keterangan kematian yang diterbitkan oleh kepala desa/lurah/kepala dusun/kelurahan atau surat keterangan kematian dari nakhoda kapal/t pilot yang menerbitkan, atau dari direktur
+                rumah sakit/tempat ibadah, atau dari perwakilan RI, serta surat keterangan kematian dari lembaga sosial.
+              </li>
+              <li>Bukti riwayat kematian dari orang tua/keluarga atau laporan kematian dari saksi.</li>
+              <li>Kartu Keluarga dimana pencatatan terakhir dilakukan.</li>
+              <li>Berita acara dari laporan kematian yang dibuat oleh pihak yang berwenang atau lingkungan setempat.</li>
+              <li>Penduduk dapat membuat SPTJM keterangan bahwa dengan 2 (dua) orang saksi, bahwa tidak memiliki persyaratan sebagaimana huruf a.</li>
+              <li>Penduduk dapat membuat SPTJM keterangan bahwa karena suatu pertimbangan tertentu dengan 2 (dua) orang saksi, bahwa tidak memiliki persyaratan sebagaimana huruf a.</li>
+            </ol>
+
+            <div class="note-box">
+              <p>Catatan: Untuk pendaftaran online/Daring, persyaratan yang discan/upload untuk diunggah harus aslinya.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- KTP -->
+        <div class="data-category" data-category="ktp">
+          <div class="category-header">
+            <i class="fas fa-id-card"></i>
+            <h3>KTP Elektronik (KTP-EL)</h3>
+          </div>
+
+          <div class="requirement-section">
+            <h4>Penerbitan KTP-el Baru untuk WNI</h4>
+            <ol type="a">
+              <li>Telah berusia 17 tahun, sudah kawin, atau pernah kawin</li>
+              <li>Kartu Keluarga</li>
+              <li>Kutipan Akta Kelahiran</li>
+            </ol>
+
+            <div class="note-box">
+              <p>Catatan: Datang langsung ke kecamatan sesuai Domisili untuk melakukan perekaman KTP-el.</p>
+            </div>
+
+            <h4>Penerbitan KTP-el Baru karena Pindah, Perubahan Data, Rusak dan Hilang Untuk WNI</h4>
+            <ol type="a">
+              <li>Surat Keterangan Pindah (jika terjadi pindah datang)</li>
+              <li>KTP-el lama dan surat keterangan/bukti perubahan peristiwa kependudukan dan Peristiwa Penting (jika terjadi perubahan data)</li>
+              <li>KTP-el rusak (jika KTP-el rusak)</li>
+              <li>Surat kehilangan dari kepolisian (jika KTP-el hilang)</li>
+            </ol>
+
+            <h4>Penerbitan KTP-el Baru Untuk Orang Asing</h4>
+            <ol type="a">
+              <li>Kartu izin tinggal tetap (KITAP)</li>
+              <li>Telah berusia 17 tahun, sudah kawin, atau pernah kawin</li>
+              <li>Kartu Keluarga</li>
+              <li>Dokumen Perjalanan</li>
+            </ol>
+
+            <h4>Penerbitan KTP-el Baru karena Pindah, Perubahan Data, Rusak, Hilang dan Perpanjangan Untuk Orang Asing</h4>
+            <ol type="a">
+              <li>Surat Keterangan Pindah (jika pindah datang)</li>
+              <li>KTP-el lama dan surat keterangan/bukti perubahan Kependudukan dan Peristiwa Penting (jika perubahan data)</li>
+              <li>KTP-el lama (jika perpanjangan KTP-el)</li>
+              <li>KTP-el rusak (jika KTP-el rusak)</li>
+              <li>Surat kehilangan dari kepolisian (jika KTP-el hilang)</li>
+            </ol>
+            <div class="note-box">
+              <p>Catatan: Untuk pelayanan online/Daring, persyaratan yang discan/difoto untuk diunggah harus aslinya</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu Keluarga -->
+        <div class="data-category" data-category="kartu-keluarga">
+          <div class="category-header">
+            <i class="fas fa-house-user"></i>
+            <h3>Kartu Keluarga</h3>
+          </div>
+
+          <div class="requirement-section">
+            <h4>Penerbitan Kartu Keluarga Baru Karena Membentuk Keluarga Baru</h4>
+            <ol type="a">
+              <li>Kartu Keluarga</li>
+              <li>Buku nikah/kutipan akta perkawinan atau kutipan akta perceraian; dan</li>
+              <li>
+                SPTJM (Surat Pernyataan Tanggung Jawab Mutlak) perkawinan/perceraian belum tercatat (F-1.05), jika tidak dapat melampirkan kutipan akta perkawinan atau perceraian. Apabila istri lebih
+                dari satu ada surat persetujuaan dari istri sebelumnya.
+              </li>
+            </ol>
+
+            <h4>Penerbitan Kartu Keluarga Baru Karena Pisah KK Dalam 1 (Satu) Alamat</h4>
+            <ol type="a">
+              <li>KK lama; dan</li>
+              <li>Berumur sekurang-kurangnya 17 (tujuh belas) tahun atau sudah kawin atau pernah kawin yang dibuktikan dengan kepemilikan KTP-el.</li>
+            </ol>
+
+            <h4>Penerbitan Kartu Keluarga Karena Perubahan Data</h4>
+            <ol type="a">
+              <li>KK lama; dan</li>
+              <li>Surat keterangan/bukti perubahan Peristiwa Kependudukan (cth: Paspor, SKPWNI) dan Peristiwa Penting</li>
+            </ol>
+
+            <h4>Penerbitan Kartu Keluarga Karena Hilang/Rusak</h4>
+            <ol type="a">
+              <li>Surat keterangan hilang dari kepolisian atau KK yang rusak;</li>
+              <li>KTP-el; dan</li>
+              <li>Kartu izin tinggal tetap (KITAP untuk Orang Asing).</li>
+            </ol>
+
+            <div class="note-box">
+              <p>Catatan: Untuk pelayanan online/Daring, persyaratan yang discan/difoto untuk diunggah harus aslinya</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu Identitas Anak -->
+        <div class="data-category" data-category="kartu-identitas-anak">
+          <div class="category-header">
+            <i class="fas fa-children"></i>
+            <h3>Kartu Identitas Anak</h3>
+          </div>
+
+          <div class="requirement-section">
+            <h4>Penerbitan Kartu Identitas Anak Baru Untuk Anak WNI</h4>
+            <ol type="a">
+              <li>Kutipan Akta Kelahiran</li>
+              <li>Kartu Keluarga orang tua/wali</li>
+              <li>KTP-el kedua orang tua/wali</li>
+              <li>Pas Foto Anak berwarna untuk anak 5-17 tahun kurang 1 (satu) hari</li>
+            </ol>
+
+            <h4>Syarat kondisi hilang/rusak dan pindah datang</h4>
+            <ol type="a">
+              <li>Surat kehilangan dari kepolisian (Untuk KIA hilang)</li>
+              <li>KIA Rusak (Untuk KIA rusak)</li>
+            </ol>
+
+            <div class="note-box">
+              <p>Catatan: Untuk pelayanan online/Daring, persyaratan yang discan/difoto untuk diunggah harus aslinya</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pindah Keluar -->
+        <div class="data-category" data-category="pindah-keluar">
+          <div class="category-header">
+            <i class="fas fa-sign-out-alt"></i>
+            <h3>Pindah Keluar</h3>
+          </div>
+
+          <div class="requirement-section">
+            <h4>Perpindahan Penduduk Dalam negeri</h4>
+            <ol type="a">
+              <li>Kartu Keluarga orang tua/wali</li>
+            </ol>
+
+            <h4>SPerpindahan dalam Kabupaten Tuban</h4>
+            <ol type="a">
+              <li>Surat Pernyataan Perubahan Elemen Data Kependudukan ( apabila terdapat perubahan elemen data)</li>
+              <li>Surat Pernyataan Alamat Digunakan Dalam Administrasi Kependudukan ( apabila kontrak )</li>
+              <li>Surat Pernyataan Tidak Keberatan Numpang KK ( apabila masuk ke KK induk pemilik rumah )</li>
+            </ol>
+
+            <div class="note-box">
+              <p>Catatan: Untuk pelayanan online/Daring, persyaratan yang discan/difoto untuk diunggah harus aslinya</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pindah Masuk -->
+        <div class="data-category" data-category="pindah-masuk">
+          <div class="category-header">
+            <i class="fas fa-sign-in-alt"></i>
+            <h3>Pindah Masuk</h3>
+          </div>
+
+          <div class="requirement-section">
+            <h4>Kedatangan Penduduk Dalam negeri</h4>
+            <ol type="a">
+              <li>SKPWNI dan membawa KTP-el dan/atau KIA untuk diganti dengan yang baru</li>
+              <li>Surat Nikah/Cerai (apablila sudah menikah/cerai)</li>
+              <li>Surat Pernyataan Perubahan Elemen Data Kependudukan ( apabila terdapat perubahan elemen data )</li>
+              <li>Surat Pernyataan Alamat Digunakan Dalam Administrasi Kependudukan ( apabila kontrak )</li>
+              <li>Surat Pernyataan Tidak Keberatan Numpang KK ( apabila masuk ke KK induk pemilik rumah )</li>
+            </ol>
+            <div class="note-box">
+              <p>Catatan: Untuk pelayanan online/Daring, persyaratan yang discan/difoto untuk diunggah harus aslinya</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sinkronisasi Data -->
+        <div class="data-category" data-category="sinkronisasi-data">
+          <div class="category-header">
+            <i class="fas fa-arrows-rotate"></i>
+            <h3>Sinkronisasi Data</h3>
+          </div>
+
+          <div class="requirement-section">
+            <h4>Kartu Keluarga</h4>
+            <ol type="a">
+              <li>
+                Catatan: Untuk pelayanan online/Daring, persyaratan yang discan/difoto untuk diunggah harus aslinya **Untuk permohonan Sinkronisasi Data, tidak ada produk fisik yang perlu untuk
+                dicetak/diambil. Apabila pelapor telah menerima notifikasi bahwa Status Pengajuan = "Siap Diambil/Selesai Diproses" maka pelapor dapat menggunakan kembali data kependudukannya untuk
+                keperluan yang dimaksudkan.
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Akta Cerai dan Akta Nikah -->
+        <div class="data-category" data-category="akta-cerai-dan-akta-kawin">
+          <div class="category-header">
+            <i class="fas fa-user-friends"></i>
+            <h3>Akta Cerai dan Akta Kawin</h3>
+          </div>
+
+          <div class="requirement-section">
+            <h4>Pencatatan Perkawinan WNI Dalam Wilayah NKRI</h4>
+            <ol type="a">
+              <li>Surat keterangan telah terjadinya perkawinan dari pemuka agama atau penghayat kepercayaan terhadap Tuhan Yang Maha Esa</li>
+              <li>Akta Kelahiran kedua calon pengantin</li>
+              <li>Foto Berdampingan ukuran 4x6 berwarna, background beaks</li>
+              <li>KTP-el</li>
+              <li>Kartu Keluarga</li>
+              <li>Surat Pengantar Nikah dari Kelurahan kedua calon pengantin</li>
+              <li>Bagi janda atau duda karena cerai mati melampirkan akta kematian pasangannya; atau</li>
+              <li>Bagi janda atau duda karena cerai hidup melampirkan akta perceraian</li>
+            </ol>
+
+            <h4>Pencatatan Perkawinan OA Di Wilayah NKRI</h4>
+            <ol type="a">
+              <li>Surat Keterangan telah terjadinya perkawinan dari Pemuka Agama atau Penghayat Kepercayaan Terhadap Tuhan YME.</li>
+              <li>Foto berdampingan suami dan istri ukuran 4x6 berwarna, background bebas</li>
+              <li>Dokumen Perjalanan ( Paspor )</li>
+              <li>Surat keterangan tempat tinggal bagi pemegang izin tinggal terbatas</li>
+              <li>Izin perkawinan dari negara atau perwakilan negaranya</li>
+              <li>Akta kelahiran dan terjemahan Bahasa Indonesia (Asli)</li>
+              <li>KTP-El Asli</li>
+              <li>KK Asli</li>
+            </ol>
+
+            <h4>Pencatatan Perceraian</h4>
+            <ol type="a">
+              <li>Salinan putusan pengadilan yang telah mempunyai kekuatan hukum tetap</li>
+              <li>Kutipan akta perkawinan asli</li>
+              <li>KTP-El Asli</li>
+              <li>KK Asli</li>
+            </ol>
+
+            <div class="note-box">
+              <p>Catatan: Untuk pelayanan online/Daring, persyaratan yang discan/difoto untuk diunggah harus aslinya</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container footer-content">
+        <div class="footer-logo"><i class="fas fa-file-contract"></i> SIDOKU KABUPATEN TUBAN</div>
+        <div class="footer-info">Sistem Informasi Dokumen On-line Kependudukan Kabupaten Tuban - Melayani Masyarakat dengan Cepat dan Akurat</div>
+        <div class="footer-contact">
+          <p><i class="fas fa-map-marker-alt"></i> Jl. Raya Tuban No. 123, Tuban</p>
+          <p><i class="fas fa-phone"></i> (0356) 321654</p>
+          <p><i class="fas fa-envelope"></i> info@sidoku-tuban.go.id</p>
+        </div>
+        <div class="copyright">&copy; 2025 Dinas Kependudukan dan Pencatatan Sipil Kabupaten Tuban</div>
+      </div>
+    </footer>
+
+    <script>
+      // JavaScript untuk filter kategori
+      document.addEventListener("DOMContentLoaded", function () {
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const dataCategories = document.querySelectorAll(".data-category");
+
+        filterButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            const filter = button.getAttribute("data-filter");
+
+            // Update active button
+            filterButtons.forEach((btn) => btn.classList.remove("active"));
+            button.classList.add("active");
+
+            // Filter categories
+            dataCategories.forEach((category) => {
+              if (filter === "all" || category.getAttribute("data-category") === filter) {
+                category.style.display = "block";
+              } else {
+                category.style.display = "none";
+              }
+            });
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

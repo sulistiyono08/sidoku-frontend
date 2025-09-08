@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Download - Kabupaten Tuban</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+      /* Reset dan Base Styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f5f7fa;
+        color: #333;
+        line-height: 1.6;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header Styles */
+      header {
+        background: linear-gradient(135deg, #1a3a8f 0%, #2d5bbd 100%);
+        color: white;
+        padding: 25px 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo-container {
+        display: flex;
+        align-items: center;
+      }
+
+      .logo {
+        width: 70px;
+        height: 70px;
+        background-color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        font-weight: bold;
+        color: #1a3a8f;
+        font-size: 12px;
+        text-align: center;
+      }
+
+      .title-container h1 {
+        font-size: 22px;
+        margin-bottom: 5px;
+      }
+
+      .title-container h2 {
+        font-size: 16px;
+        font-weight: normal;
+      }
+
+      /* Navigation */
+      nav {
+        background-color: #fff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: center;
+      }
+
+      .nav-menu {
+        display: flex;
+        list-style: none;
+      }
+
+      .nav-menu li {
+        padding: 15px 25px;
+        position: relative;
+      }
+
+      .nav-menu li a {
+        text-decoration: none;
+        color: #444;
+        font-weight: 500;
+        transition: color 0.3s;
+        display: flex;
+        align-items: center;
+      }
+
+      .nav-menu li a:hover {
+        color: #1a3a8f;
+      }
+
+      .nav-menu li a::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 3px;
+        background-color: #1a3a8f;
+        transition: width 0.3s;
+      }
+
+      .nav-menu li a:hover::before {
+        width: 100%;
+      }
+
+      /* Main Content */
+      .main-content {
+        padding: 40px 0;
+        flex: 1;
+      }
+
+      /* Page Header */
+      .page-header {
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #1a3a8f;
+      }
+
+      .page-header h1 {
+        color: #1a3a8f;
+        font-size: 28px;
+        margin-bottom: 5px;
+        display: flex;
+        align-items: center;
+      }
+
+      .page-header h1 i {
+        margin-right: 10px;
+      }
+
+      .breadcrumb {
+        color: #666;
+        font-size: 14px;
+      }
+
+      .breadcrumb a {
+        color: #1a3a8f;
+        text-decoration: none;
+      }
+
+      .breadcrumb a:hover {
+        text-decoration: underline;
+      }
+
+      /* Download Container */
+      .download-container {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        padding: 30px;
+        margin-bottom: 30px;
+      }
+
+      .download-header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .download-header h2 {
+        color: #1a3a8f;
+        font-size: 24px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #e0e0e0;
+      }
+
+      /* Download Categories */
+      .download-categories {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .download-category {
+        background: #f9fafc;
+        border-radius: 8px;
+        padding: 20px;
+        border-left: 4px solid #1a3a8f;
+        transition: all 0.3s;
+      }
+
+      .download-category:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .download-category h3 {
+        color: #1a3a8f;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #e0e0e0;
+      }
+
+      .download-category h3 i {
+        margin-right: 10px;
+        font-size: 20px;
+      }
+
+      /* File List */
+      .file-list {
+        list-style-type: none;
+      }
+
+      .file-item {
+        padding: 12px 0;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .file-item:last-child {
+        border-bottom: none;
+      }
+
+      .file-info {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+
+      .file-name {
+        font-weight: 500;
+        color: #444;
+        margin-bottom: 5px;
+      }
+
+      .file-details {
+        display: flex;
+        align-items: center;
+        color: #666;
+        font-size: 13px;
+      }
+
+      .file-type {
+        background: #e8f4ff;
+        color: #1a3a8f;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 500;
+        margin-right: 10px;
+      }
+
+      .file-size {
+        color: #666;
+      }
+
+      .download-btn {
+        background: linear-gradient(135deg, #1a3a8f 0%, #2d5bbd 100%);
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+      }
+
+      .download-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(26, 58, 143, 0.3);
+      }
+
+      .download-btn i {
+        margin-right: 5px;
+      }
+
+      /* File Description */
+      .file-description {
+        margin-top: 5px;
+        font-size: 13px;
+        color: #666;
+        font-style: italic;
+      }
+
+      /* Separator */
+      .separator {
+        height: 1px;
+        background: linear-gradient(to right, transparent, #1a3a8f, transparent);
+        margin: 25px 0;
+      }
+
+      /* Search Box */
+      .search-box {
+        margin-bottom: 30px;
+        position: relative;
+      }
+
+      .search-input {
+        width: 100%;
+        padding: 12px 15px 12px 45px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 16px;
+        transition: border-color 0.3s;
+      }
+
+      .search-input:focus {
+        border-color: #1a3a8f;
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(26, 58, 143, 0.2);
+      }
+
+      .search-icon {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #666;
+      }
+
+      /* Info Box */
+      .info-box {
+        background: #e8f4ff;
+        border-radius: 8px;
+        padding: 20px;
+        margin-top: 30px;
+        border-left: 4px solid #1a3a8f;
+      }
+
+      .info-box h4 {
+        color: #1a3a8f;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+      }
+
+      .info-box h4 i {
+        margin-right: 10px;
+      }
+
+      .info-box p {
+        color: #444;
+        line-height: 1.6;
+        margin: 0;
+      }
+
+      /* Footer */
+      footer {
+        background-color: #1a3a8f;
+        color: white;
+        padding: 30px 0;
+        text-align: center;
+        margin-top: auto;
+      }
+
+      .footer-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .footer-logo {
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+      }
+
+      .footer-logo i {
+        margin-right: 10px;
+      }
+
+      .footer-info {
+        max-width: 600px;
+        margin-bottom: 20px;
+      }
+
+      .footer-contact {
+        margin: 15px 0;
+      }
+
+      .copyright {
+        margin-top: 20px;
+        font-size: 14px;
+        opacity: 0.8;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .header-content {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .logo-container {
+          margin-bottom: 15px;
+          justify-content: center;
+        }
+
+        .nav-menu {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .nav-menu li {
+          width: 100%;
+          text-align: center;
+        }
+
+        .download-categories {
+          grid-template-columns: 1fr;
+        }
+
+        .download-container {
+          padding: 20px;
+        }
+
+        .file-item {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .download-btn {
+          margin-top: 10px;
+          align-self: flex-end;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container header-content">
+        <div class="logo-container">
+          <div class="logo-img">
+            <img src="Tubankab.png" alt="Logo Kabupaten Tuban" width="70" />
+          </div>
+          <div class="title-container">
+            <h1>SISTEM INFORMASI DOKUMEN ON-LINE KEPENDUDUKAN</h1>
+            <h2>KABUPATEN TUBAN</h2>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav>
+      <div class="container nav-container">
+        <ul class="nav-menu">
+            <li>
+              <a href="beranda.html"><i class="fas fa-concierge-bell"></i> Pelayanan</a>
+            </li>
+            <li>
+              <a href="cek status pengajuan.html"><i class="fas fa-search"></i> Cek Status Pengajuan</a>
+            </li>
+            <li>
+              <a href="data dukung.html"><i class="fas fa-file-alt"></i> Data Dukung</a>
+            </li>
+            <li>
+              <a href="download.html"><i class="fas fa-download"></i> Download</a>
+            </li>
+            <li>
+              <a href="bantuan.html"><i class="fas fa-question-circle"></i> Bantuan</a>
+            </li>
+            <li>
+              <a href="Pendaftaran.html"><i class="fas fa-user-plus"></i> Pendaftaran Baru</a>
+            </li>
+            <li>
+              <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+            </li>
+          </ul>
+      </div>
+    </nav>
+
+    <main class="container main-content">
+      <div class="page-header">
+        <h1><i class="fas fa-download"></i> Download Berkas</h1>
+        <div class="breadcrumb"><a href="#">Download</a> → Berkas Persyaratan</div>
+      </div>
+
+      <div class="download-container">
+        <div class="download-header">
+          <h2>Download Berkas Persyaratan</h2>
+        </div>
+
+        <div class="search-box">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" class="search-input" placeholder="Cari berkas..." />
+        </div>
+
+        <div class="download-categories">
+          <div class="download-category">
+            <h3><i class="fas fa-baby"></i> Akta Kelahiran</h3>
+            <ul class="file-list">
+              <li class="file-item">
+                <div class="file-info">
+                  <div class="file-name">SP ALAMAT DIGUNAKAN DALAM ADMINISTRASI</div>
+                  <div class="file-details">
+                    <span class="file-type">PDF</span>
+                    <span class="file-size">19.06 KB</span>
+                  </div>
+                  <div class="file-description">APABILA KONTRAK</div>
+                </div>
+                <a href="#" class="download-btn"> <i class="fas fa-download"></i> Unduh </a>
+              </li>
+              <li class="file-item">
+                <div class="file-info">
+                  <div class="file-name">SP ANAK USIA DIBAWAH 17 TAHUN</div>
+                  <div class="file-details">
+                    <span class="file-type">PDF</span>
+                    <span class="file-size">255.9 KB</span>
+                  </div>
+                  <div class="file-description">UNTUK ANAK LAHIR DI LUAR NIKAH</div>
+                </div>
+                <a href="#" class="download-btn"> <i class="fas fa-download"></i> Unduh </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="download-category">
+            <h3><i class="fas fa-cross"></i> Akta Kematian</h3>
+            <ul class="file-list">
+              <li class="file-item">
+                <div class="file-info">
+                  <div class="file-name">FORMULIR PERMOHONAN AKTA KEMATIAN</div>
+                  <div class="file-details">
+                    <span class="file-type">PDF</span>
+                    <span class="file-size">156.4 KB</span>
+                  </div>
+                </div>
+                <a href="#" class="download-btn"> <i class="fas fa-download"></i> Unduh </a>
+              </li>
+              <li class="file-item">
+                <div class="file-info">
+                  <div class="file-name">SURAT KETERANGAN KEMATIAN</div>
+                  <div class="file-details">
+                    <span class="file-type">DOCX</span>
+                    <span class="file-size">48.2 KB</span>
+                  </div>
+                </div>
+                <a href="#" class="download-btn"> <i class="fas fa-download"></i> Unduh </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="download-category">
+            <h3><i class="fas fa-id-card"></i> KTP Elektronik</h3>
+            <ul class="file-list">
+              <li class="file-item">
+                <div class="file-info">
+                  <div class="file-name">FORMULIR PERMOHONAN KTP-EL</div>
+                  <div class="file-details">
+                    <span class="file-type">PDF</span>
+                    <span class="file-size">210.7 KB</span>
+                  </div>
+                </div>
+                <a href="#" class="download-btn"> <i class="fas fa-download"></i> Unduh </a>
+              </li>
+              <li class="file-item">
+                <div class="file-info">
+                  <div class="file-name">SURAT KETERANGAN HILANG</div>
+                  <div class="file-details">
+                    <span class="file-type">DOCX</span>
+                    <span class="file-size">52.3 KB</span>
+                  </div>
+                </div>
+                <a href="#" class="download-btn"> <i class="fas fa-download"></i> Unduh </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="separator"></div>
+
+        <div class="download-categories">
+          <div class="download-category">
+            <h3><i class="fas fa-house-user"></i> Kartu Keluarga</h3>
+            <ul class="file-list">
+              <li class="file-item">
+                <div class="file-info">
+                  <div class="file-name">FORMULIR PERUBAHAN KARTU KELUARGA</div>
+                  <div class="file-details">
+                    <span class="file-type">PDF</span>
+                    <span class="file-size">189.5 KB</span>
+                  </div>
+                </div>
+                <a href="#" class="download-btn"> <i class="fas fa-download"></i> Unduh </a>
+              </li>
+              <li class="file-item">
+                <div class="file-info">
+                  <div class="file-name">SURAT PERNYATAAN PERUBAHAN DATA</div>
+                  <div class="file-details">
+                    <span class="file-type">PDF</span>
+                    <span class="file-size">252 KB</span>
+                  </div>
+                  <div class="file-description">APABILA TERDAPAT PERUBAHAN ELEMEN DATA KEPENDUDUKAN</div>
+                </div>
+                <a href="#" class="download-btn"> <i class="fas fa-download"></i> Unduh </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="download-category">
+            <h3><i class="fas fa-sign-out-alt"></i> Perpindahan Penduduk</h3>
+            <ul class="file-list">
+              <li class="file-item">
+                <div class="file-info">
+                  <div class="file-name">FORMULIR PINDAH DATANG</div>
+                  <div class="file-details">
+                    <span class="file-type">PDF</span>
+                    <span class="file-size">175.8 KB</span>
+                  </div>
+                </div>
+                <a href="#" class="download-btn"> <i class="fas fa-download"></i> Unduh </a>
+              </li>
+              <li class="file-item">
+                <div class="file-info">
+                  <div class="file-name">FORMULIR PINDAH KELUAR</div>
+                  <div class="file-details">
+                    <span class="file-type">PDF</span>
+                    <span class="file-size">168.2 KB</span>
+                  </div>
+                </div>
+                <a href="#" class="download-btn"> <i class="fas fa-download"></i> Unduh </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="download-category">
+            <h3><i class="fas fa-user-friends"></i> Akta Cerai & Akta Kawin</h3>
+            <ul class="file-list">
+              <li class="file-item">
+                <div class="file-info">
+                  <div class="file-name">FORMULIR PENCATATAN PERKAWINAN</div>
+                  <div class="file-details">
+                    <span class="file-type">PDF</span>
+                    <span class="file-size">225.3 KB</span>
+                  </div>
+                </div>
+                <a href="#" class="download-btn"> <i class="fas fa-download"></i> Unduh </a>
+              </li>
+              <li class="file-item">
+                <div class="file-info">
+                  <div class="file-name">FORMULIR PENCATATAN PERCERAIAN</div>
+                  <div class="file-details">
+                    <span class="file-type">PDF</span>
+                    <span class="file-size">218.9 KB</span>
+                  </div>
+                </div>
+                <a href="#" class="download-btn"> <i class="fas fa-download"></i> Unduh </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <h4><i class="fas fa-info-circle"></i> Informasi Penting</h4>
+          <p>
+            Pastikan Anda mengunduh dan mengisi formulir yang sesuai dengan kebutuhan Anda. Formulir yang sudah diisi dapat diajukan secara online melalui sistem atau dibawa langsung ke kantor dinas
+            kependudukan.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container footer-content">
+        <div class="footer-logo"><i class="fas fa-file-contract"></i> SIDOKU KABUPATEN TUBAN</div>
+        <div class="footer-info">Sistem Informasi Dokumen On-line Kependudukan Kabupaten Tuban - Melayani Masyarakat dengan Cepat dan Akurat</div>
+        <div class="footer-contact">
+          <p><i class="fas fa-map-marker-alt"></i> Jl. Raya Tuban No. 123, Tuban</p>
+          <p><i class="fas fa-phone"></i> (0356) 321654</p>
+          <p><i class="fas fa-envelope"></i> info@sidoku-tuban.go.id</p>
+        </div>
+        <div class="copyright">&copy; 2025 Dinas Kependudukan dan Pencatatan Sipil Kabupaten Tuban</div>
+      </div>
+    </footer>
+
+    <script>
+      // JavaScript untuk fungsi pencarian
+      document.addEventListener("DOMContentLoaded", function () {
+        const searchInput = document.querySelector(".search-input");
+        const fileItems = document.querySelectorAll(".file-item");
+        const downloadCategories = document.querySelectorAll(".download-category");
+
+        searchInput.addEventListener("input", function () {
+          const searchTerm = this.value.toLowerCase();
+
+          fileItems.forEach((item) => {
+            const fileName = item.querySelector(".file-name").textContent.toLowerCase();
+            const fileDescription = item.querySelector(".file-description") ? item.querySelector(".file-description").textContent.toLowerCase() : "";
+
+            if (fileName.includes(searchTerm) || fileDescription.includes(searchTerm)) {
+              item.style.display = "flex";
+            } else {
+              item.style.display = "none";
+            }
+          });
+
+          // Sembunyikan kategori yang tidak memiliki item yang terlihat
+          downloadCategories.forEach((category) => {
+            const visibleItems = category.querySelectorAll('.file-item[style="display: flex"]');
+            if (visibleItems.length === 0) {
+              category.style.display = "none";
+            } else {
+              category.style.display = "block";
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

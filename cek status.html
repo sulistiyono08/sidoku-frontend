@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cek Status Pengajuan - SIDOKU Tuban</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+      /* Reset dan Base Styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+      body {
+        background-color: #f5f7fa;
+        color: #333;
+        line-height: 1.6;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header */
+      header {
+        background: linear-gradient(135deg, #1a3a8f 0%, #2d5bbd 100%);
+        color: white;
+        padding: 25px 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+      .header-content {
+        display: flex;
+        align-items: center;
+      }
+      .logo-img img {
+        width: 70px;
+        margin-right: 15px;
+      }
+      .title-container h1 {
+        font-size: 22px;
+        margin-bottom: 5px;
+      }
+      .title-container h2 {
+        font-size: 16px;
+        font-weight: normal;
+      }
+
+      /* Navbar */
+      nav {
+        background-color: #fff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      .nav-container {
+        display: flex;
+        justify-content: center;
+      }
+      .nav-menu {
+        display: flex;
+        list-style: none;
+      }
+      .nav-menu li {
+        padding: 15px 25px;
+        position: relative;
+      }
+      .nav-menu li a {
+        text-decoration: none;
+        color: #444;
+        font-weight: 500;
+        transition: color 0.3s;
+        display: flex;
+        align-items: center;
+      }
+      .nav-menu li a:hover {
+        color: #1a3a8f;
+      }
+      .nav-menu li a::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 3px;
+        background-color: #1a3a8f;
+        transition: width 0.3s;
+      }
+      .nav-menu li a:hover::before {
+        width: 100%;
+      }
+
+      /* Main Content */
+      .main-content {
+        padding: 40px 0;
+        flex: 1;
+      }
+      .status-container {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        padding: 30px;
+        text-align: center;
+      }
+      .form-title {
+        color: #1a3a8f;
+        font-size: 24px;
+        margin-bottom: 25px;
+        border-bottom: 2px solid #e0e0e0;
+        padding-bottom: 10px;
+      }
+      label {
+        font-weight: 500;
+        margin-bottom: 8px;
+        display: block;
+        text-align: left;
+      }
+      select,
+      input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+        margin-bottom: 20px;
+        transition: border-color 0.3s;
+      }
+      select:focus,
+      input:focus {
+        border-color: #1a3a8f;
+        outline: none;
+        box-shadow: 0 0 5px rgba(26, 58, 143, 0.2);
+      }
+      .btn-submit {
+        background: linear-gradient(135deg, #1a3a8f, #2d5bbd);
+        color: white;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+      .btn-submit:hover {
+        background: linear-gradient(135deg, #14307a, #244b9b);
+        transform: translateY(-2px);
+      }
+
+      /* Status Result */
+      .status-result {
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 6px;
+        font-weight: bold;
+        display: none;
+      }
+      .status-success {
+        background: #e6f9f0;
+        border-left: 6px solid #28a745;
+        color: #155724;
+      }
+      .status-pending {
+        background: #fff8e6;
+        border-left: 6px solid #ffc107;
+        color: #856404;
+      }
+      .status-rejected {
+        background: #fdeaea;
+        border-left: 6px solid #dc3545;
+        color: #721c24;
+      }
+
+      /* Footer */
+      footer {
+        background-color: #1a3a8f;
+        color: white;
+        padding: 30px 0;
+        text-align: center;
+        margin-top: auto;
+      }
+      .footer-logo {
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .footer-logo i {
+        margin-right: 10px;
+      }
+      .footer-info {
+        max-width: 600px;
+        margin: 10px auto;
+      }
+      .footer-contact p {
+        margin: 5px 0;
+      }
+      .copyright {
+        margin-top: 15px;
+        font-size: 14px;
+        opacity: 0.8;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container header-content">
+        <div class="logo-img">
+          <img src="img/Tubankab.png" alt="Logo Kabupaten Tuban" />
+        </div>
+        <div class="title-container">
+          <h1>SISTEM INFORMASI DOKUMEN ON-LINE KEPENDUDUKAN</h1>
+          <h2>KABUPATEN TUBAN</h2>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navbar -->
+    <nav>
+      <div class="container nav-container">
+        <ul class="nav-menu">
+          <li>
+            <a href="beranda.html"><i class="fas fa-home"></i> Beranda</a>
+          </li>
+          <li>
+            <a href="pendaftaran.html"><i class="fas fa-user-plus"></i> Pendaftaran</a>
+          </li>
+          <li>
+            <a href="cek-status.html" class="active"><i class="fas fa-search"></i> Cek Status</a>
+          </li>
+          <li>
+            <a href="download.html"><i class="fas fa-download"></i> Download</a>
+          </li>
+          <li>
+            <a href="bantuan.html"><i class="fas fa-question-circle"></i> Bantuan</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container main-content">
+      <div class="status-container">
+        <h2 class="form-title"><i class="fas fa-search"></i> Cek Status Pengajuan</h2>
+        <form id="statusForm">
+          <label for="tipeCek"><i class="fas fa-list"></i> Cari Berdasarkan</label>
+          <select id="tipeCek" required>
+            <option value="">-- Pilih Opsi --</option>
+            <option value="registrasi">Nomor Registrasi</option>
+            <option value="nik">NIK</option>
+          </select>
+
+          <label for="inputCek"><i class="fas fa-barcode"></i> Masukkan Nomor</label>
+          <input type="text" id="inputCek" placeholder="Masukkan NIK atau Nomor Registrasi" required />
+
+          <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Cek Status</button>
+        </form>
+
+        <div id="statusResult" class="status-result"></div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-logo"><i class="fas fa-file-contract"></i> SIDOKU KABUPATEN TUBAN</div>
+        <div class="footer-info">Sistem Informasi Dokumen On-line Kependudukan Kabupaten Tuban - Melayani Masyarakat dengan Cepat dan Akurat</div>
+        <div class="footer-contact">
+          <p><i class="fas fa-map-marker-alt"></i> Jl. Raya Tuban No. 123, Tuban</p>
+          <p><i class="fas fa-phone"></i> (0356) 321654</p>
+          <p><i class="fas fa-envelope"></i> info@sidoku-tuban.go.id</p>
+        </div>
+        <div class="copyright">&copy; 2025 Dinas Kependudukan dan Pencatatan Sipil Kabupaten Tuban</div>
+      </div>
+    </footer>
+
+    <!-- Script -->
+    <script>
+      document.getElementById("statusForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const input = document.getElementById("inputCek").value.trim();
+        const resultBox = document.getElementById("statusResult");
+
+        if (input === "123456") {
+          resultBox.className = "status-result status-success";
+          resultBox.textContent = "✅ Pengajuan telah selesai dan dapat diambil.";
+        } else if (input === "999999") {
+          resultBox.className = "status-result status-rejected";
+          resultBox.textContent = "❌ Pengajuan ditolak. Silakan hubungi Dinas Dukcapil.";
+        } else {
+          resultBox.className = "status-result status-pending";
+          resultBox.textContent = "⌛ Pengajuan masih dalam proses verifikasi.";
+        }
+
+        resultBox.style.display = "block";
+      });
+    </script>
+  </body>
+</html>
