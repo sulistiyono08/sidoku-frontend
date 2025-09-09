@@ -3,105 +3,154 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Formulir Pelaporan Pencatatan Sipil F2.01</title>
+    <title>Formulir Pencatatan Sipil F2.01</title>
+
     <style>
-      body {
-        font-family: Arial, sans-serif;
+      /* Reset dan dasar */
+      * {
         margin: 0;
         padding: 0;
-        background-color: #f5f5f5;
-      }
-      .container {
-        width: 210mm;
-        min-height: 297mm;
-        margin: 10px auto;
-        background: white;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        padding: 15mm;
         box-sizing: border-box;
       }
+      body {
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        color: #333;
+      }
+
+      /* Container utama */
+      .container {
+        width: 215mm;
+        min-height: 330mm;
+        margin: 10px auto;
+        background: #fff;
+        padding: 15mm;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Header */
       .header {
         text-align: center;
         border-bottom: 2px solid #000;
         padding-bottom: 10px;
-        margin-bottom: 20px;
+        margin-bottom: 15px;
       }
       .header h1 {
-        font-size: 16px;
-        margin: 0;
+        font-size: 18px;
         text-transform: uppercase;
       }
       .header h2 {
-        font-size: 14px;
+        font-size: 15px;
         margin: 5px 0;
       }
+      .header h3 {
+        font-size: 14px;
+        color: #444;
+      }
+
+      /* Section form */
       .form-section {
-        margin-bottom: 20px;
+        margin-bottom: 18px;
       }
       .section-title {
-        background-color: #e0e0e0;
-        padding: 5px;
+        background: #e0e0e0;
+        padding: 6px 8px;
         font-weight: bold;
-        margin-bottom: 10px;
         border-left: 4px solid #2c3e50;
+        margin-bottom: 10px;
+        font-size: 13px;
       }
+
+      /* Baris & grup form */
       .form-row {
         display: flex;
-        margin-bottom: 5px;
+        flex-wrap: wrap;
+        margin-bottom: 8px;
       }
       .form-group {
-        margin-bottom: 8px;
         flex: 1;
-        padding: 0 5px;
+        min-width: 150px;
+        padding: 0 6px;
+        margin-bottom: 8px;
       }
       label {
         display: block;
-        margin-bottom: 3px;
         font-size: 12px;
+        margin-bottom: 3px;
       }
       input,
-      select {
+      select,
+      textarea {
         width: 100%;
         padding: 5px;
+        font-size: 12px;
         border: 1px solid #ccc;
         border-radius: 3px;
-        font-size: 12px;
       }
+      textarea {
+        resize: vertical;
+      }
+
+      /* Grup checkbox */
       .checkbox-group {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 5px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 6px 15px;
       }
       .checkbox-item {
         display: flex;
         align-items: center;
         font-size: 12px;
+        cursor: pointer;
+        color: #555;
       }
+      .checkbox-item input {
+        margin-right: 6px;
+        width: 14px;
+        height: 14px;
+      }
+
+      /* Tombol aksi */
+      .action-buttons {
+        text-align: center;
+        margin: 20px 0;
+      }
+      .action-buttons button {
+        background: #2c3e50;
+        color: #fff;
+        border: none;
+        padding: 8px 16px;
+        margin: 5px;
+        font-size: 13px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      .action-buttons button:hover {
+        background: #1a252f;
+      }
+
+      /* Footer */
       .footer {
         text-align: center;
-        margin-top: 30px;
+        margin-top: 25px;
         padding-top: 10px;
         border-top: 1px solid #ccc;
         font-size: 12px;
       }
-      .signature-area {
-        margin-top: 50px;
-        text-align: center;
-      }
-      .page-break {
-        page-break-after: always;
-      }
+
+      /* Print */
       @media print {
         body {
           background: white;
         }
         .container {
-          width: 100%;
-          height: 100%;
           margin: 0;
-          padding: 15mm;
           box-shadow: none;
+          width: 215mm;
+          min-height: 330mm;
+        }
+        .action-buttons {
+          display: none; /* Tombol tidak muncul saat dicetak */
         }
       }
     </style>
@@ -121,25 +170,25 @@
         <div class="form-row">
           <div class="form-group">
             <label>Provinsi</label>
-            <input type="text" name="provinsi" />
+            <input type="text" />
           </div>
           <div class="form-group">
             <label>Kabupaten/Kota</label>
-            <input type="text" name="kabupaten" />
+            <input type="text" />
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
             <label>Kecamatan</label>
-            <input type="text" name="kecamatan" />
+            <input type="text" />
           </div>
           <div class="form-group">
             <label>Desa/Kelurahan</label>
-            <input type="text" name="desa" />
+            <input type="text" />
           </div>
           <div class="form-group">
             <label>Kode Wilayah</label>
-            <input type="text" name="kode_wilayah" readonly />
+            <input type="text" readonly />
           </div>
         </div>
       </div>
@@ -148,22 +197,22 @@
       <div class="form-section">
         <div class="section-title">JENIS PELAPORAN PENCATATAN SIPIL</div>
         <div class="checkbox-group">
-          <div class="checkbox-item"><input type="checkbox" name="jenis_pelaporan" value="kelahiran" /> Kelahiran</div>
-          <div class="checkbox-item"><input type="checkbox" name="jenis_pelaporan" value="pengakuan_anak" /> Pengakuan Anak</div>
-          <div class="checkbox-item"><input type="checkbox" name="jenis_pelaporan" value="lahir_mati" /> Lahir Mati</div>
-          <div class="checkbox-item"><input type="checkbox" name="jenis_pelaporan" value="pengesahan_anak" /> Pengesahan Anak</div>
-          <div class="checkbox-item"><input type="checkbox" name="jenis_pelaporan" value="perkawinan" /> Perkawinan</div>
-          <div class="checkbox-item"><input type="checkbox" name="jenis_pelaporan" value="perubahan_nama" /> Perubahan Nama</div>
-          <div class="checkbox-item"><input type="checkbox" name="jenis_pelaporan" value="pembatalan_perkawinan" /> Pembatalan Perkawinan</div>
-          <div class="checkbox-item"><input type="checkbox" name="jenis_pelaporan" value="perubahan_status" /> Perubahan Status Kewarganegaraan</div>
-          <div class="checkbox-item"><input type="checkbox" name="jenis_pelaporan" value="perceraian" /> Perceraian</div>
-          <div class="checkbox-item"><input type="checkbox" name="jenis_pelaporan" value="peristiwa_penting" /> Pencatatan Peristiwa Penting Lainnya</div>
-          <div class="checkbox-item"><input type="checkbox" name="jenis_pelaporan" value="pembatalan_perceraian" /> Pembatalan Perceraian</div>
-          <div class="checkbox-item"><input type="checkbox" name="jenis_pelaporan" value="pembetulan_akta" /> Pembetulan Akta</div>
-          <div class="checkbox-item"><input type="checkbox" name="jenis_pelaporan" value="kematian" /> Kematian</div>
-          <div class="checkbox-item"><input type="checkbox" name="jenis_pelaporan" value="pembatalan_akta" /> Pembatalan Akta</div>
-          <div class="checkbox-item"><input type="checkbox" name="jenis_pelaporan" value="pengangkatan_anak" /> Pengangkatan Anak</div>
-          <div class="checkbox-item"><input type="checkbox" name="jenis_pelaporan" value="pelaporan_luar_wilayah" /> Pelaporan Pencatatan Sipil dari Luar Wilayah</div>
+          <div class="checkbox-item"><input type="checkbox" /> Kelahiran</div>
+          <div class="checkbox-item"><input type="checkbox" /> Pengakuan Anak</div>
+          <div class="checkbox-item"><input type="checkbox" /> Lahir Mati</div>
+          <div class="checkbox-item"><input type="checkbox" /> Pengesahan Anak</div>
+          <div class="checkbox-item"><input type="checkbox" /> Perkawinan</div>
+          <div class="checkbox-item"><input type="checkbox" /> Perubahan Nama</div>
+          <div class="checkbox-item"><input type="checkbox" /> Pembatalan Perkawinan</div>
+          <div class="checkbox-item"><input type="checkbox" /> Perubahan Status Kewarganegaraan</div>
+          <div class="checkbox-item"><input type="checkbox" /> Perceraian</div>
+          <div class="checkbox-item"><input type="checkbox" /> Peristiwa Penting Lainnya</div>
+          <div class="checkbox-item"><input type="checkbox" /> Pembatalan Perceraian</div>
+          <div class="checkbox-item"><input type="checkbox" /> Pembetulan Akta</div>
+          <div class="checkbox-item"><input type="checkbox" /> Kematian</div>
+          <div class="checkbox-item"><input type="checkbox" /> Pembatalan Akta</div>
+          <div class="checkbox-item"><input type="checkbox" /> Pengangkatan Anak</div>
+          <div class="checkbox-item"><input type="checkbox" /> Pelaporan dari Luar Wilayah</div>
         </div>
       </div>
 
@@ -173,324 +222,188 @@
         <div class="form-row">
           <div class="form-group">
             <label>Nama</label>
-            <input type="text" name="nama_pelapor" />
+            <input type="text" />
           </div>
           <div class="form-group">
             <label>NIK</label>
-            <input type="text" name="nik_pelapor" />
+            <input type="text" />
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label>Nomor Dokumen Perjalanan *</label>
-            <input type="text" name="no_dokumen_perjalanan_pelapor" />
+            <label>No. Dokumen Perjalanan *</label>
+            <input type="text" />
           </div>
           <div class="form-group">
-            <label>Nomor Kartu Keluarga</label>
-            <input type="text" name="no_kk_pelapor" />
+            <label>No. Kartu Keluarga</label>
+            <input type="text" />
           </div>
           <div class="form-group">
             <label>Kewarganegaraan</label>
-            <input type="text" name="kewarganegaraan_pelapor" />
+            <input type="text" />
           </div>
         </div>
       </div>
 
-      <!-- Data Subjek Akta Pertama -->
+      <!-- Data Subjek Akta -->
       <div class="form-section">
-        <div class="section-title">DATA SUBJEK AKTA KESATU</div>
+        <div class="section-title">DATA SUBJEK AKTA</div>
         <div class="form-row">
           <div class="form-group">
-            <label>Nama</label>
-            <input type="text" name="nama_subjek1" />
+            <label>Nama Lengkap</label>
+            <input type="text" />
           </div>
           <div class="form-group">
             <label>NIK</label>
-            <input type="text" name="nik_subjek1" />
+            <input type="text" />
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label>Nomor Dokumen Perjalanan *</label>
-            <input type="text" name="no_dokumen_perjalanan_subjek1" />
+            <label>Tempat Lahir</label>
+            <input type="text" />
           </div>
           <div class="form-group">
-            <label>Nomor Kartu Keluarga</label>
-            <input type="text" name="no_kk_subjek1" />
+            <label>Tanggal Lahir</label>
+            <input type="date" />
           </div>
+          <div class="form-group">
+            <label>Jenis Kelamin</label>
+            <select>
+              <option>Laki-laki</option>
+              <option>Perempuan</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
           <div class="form-group">
             <label>Kewarganegaraan</label>
-            <input type="text" name="kewarganegaraan_subjek1" />
+            <input type="text" />
+          </div>
+          <div class="form-group">
+            <label>Agama</label>
+            <input type="text" />
           </div>
         </div>
       </div>
 
-      <!-- Data Subjek Akta Kedua -->
+      <!-- Data Saksi -->
       <div class="form-section">
-        <div class="section-title">DATA SUBJEK AKTA KEDUA (JIKA ADA)</div>
+        <div class="section-title">DATA SAKSI</div>
         <div class="form-row">
           <div class="form-group">
-            <label>Nama</label>
-            <input type="text" name="nama_subjek2" />
+            <label>Nama Saksi 1</label>
+            <input type="text" />
           </div>
           <div class="form-group">
-            <label>NIK</label>
-            <input type="text" name="nik_subjek2" />
+            <label>NIK Saksi 1</label>
+            <input type="text" />
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label>Nomor Dokumen Perjalanan</label>
-            <input type="text" name="no_dokumen_perjalanan_subjek2" />
+            <label>Nama Saksi 2</label>
+            <input type="text" />
           </div>
           <div class="form-group">
-            <label>Nomor Kartu Keluarga</label>
-            <input type="text" name="no_kk_subjek2" />
-          </div>
-          <div class="form-group">
-            <label>Kewarganegaraan</label>
-            <input type="text" name="kewarganegaraan_subjek2" />
-          </div>
-        </div>
-      </div>
-
-      <!-- Data Saksi I -->
-      <div class="form-section">
-        <div class="section-title">DATA SAKSI I</div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Nama</label>
-            <input type="text" name="nama_saksi1" />
-          </div>
-          <div class="form-group">
-            <label>NIK</label>
-            <input type="text" name="nik_saksi1" />
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Nomor Dokumen Perjalanan</label>
-            <input type="text" name="no_dokumen_perjalanan_saksi1" />
-          </div>
-          <div class="form-group">
-            <label>Nomor Kartu Keluarga</label>
-            <input type="text" name="no_kk_saksi1" />
-          </div>
-          <div class="form-group">
-            <label>Kewarganegaraan</label>
-            <input type="text" name="kewarganegaraan_saksi1" />
-          </div>
-        </div>
-      </div>
-
-      <!-- Data Saksi II -->
-      <div class="form-section">
-        <div class="section-title">DATA SAKSI II</div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Nama</label>
-            <input type="text" name="nama_saksi2" />
-          </div>
-          <div class="form-group">
-            <label>NIK</label>
-            <input type="text" name="nik_saksi2" />
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Nomor Dokumen Perjalanan</label>
-            <input type="text" name="no_dokumen_perjalanan_saksi2" />
-          </div>
-          <div class="form-group">
-            <label>Nomor Kartu Keluarga</label>
-            <input type="text" name="no_kk_saksi2" />
-          </div>
-          <div class="form-group">
-            <label>Kewarganegaraan</label>
-            <input type="text" name="kewarganegaraan_saksi2" />
+            <label>NIK Saksi 2</label>
+            <input type="text" />
           </div>
         </div>
       </div>
 
       <!-- Data Orang Tua -->
       <div class="form-section">
-        <div class="section-title">DATA ORANG TUA ** (hanya diisi untuk keperluan pencatatan kelahiran, lahir mati dan kematian)</div>
+        <div class="section-title">DATA ORANG TUA</div>
         <div class="form-row">
           <div class="form-group">
             <label>Nama Ayah</label>
-            <input type="text" name="nama_ayah" />
+            <input type="text" />
           </div>
           <div class="form-group">
             <label>NIK Ayah</label>
-            <input type="text" name="nik_ayah" />
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Tempat Lahir Ayah</label>
-            <input type="text" name="tempat_lahir_ayah" />
-          </div>
-          <div class="form-group">
-            <label>Tanggal Lahir Ayah</label>
-            <input type="date" name="tanggal_lahir_ayah" />
-          </div>
-          <div class="form-group">
-            <label>Kewarganegaraan Ayah</label>
-            <input type="text" name="kewarganegaraan_ayah" />
+            <input type="text" />
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
             <label>Nama Ibu</label>
-            <input type="text" name="nama_ibu" />
+            <input type="text" />
           </div>
           <div class="form-group">
             <label>NIK Ibu</label>
-            <input type="text" name="nik_ibu" />
+            <input type="text" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Anak -->
+      <div class="form-section">
+        <div class="section-title">DATA ANAK (Jika Ada)</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nama Anak</label>
+            <input type="text" />
+          </div>
+          <div class="form-group">
+            <label>NIK Anak</label>
+            <input type="text" />
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label>Tempat Lahir Ibu</label>
-            <input type="text" name="tempat_lahir_ibu" />
+            <label>Tempat Lahir</label>
+            <input type="text" />
           </div>
           <div class="form-group">
-            <label>Tanggal Lahir Ibu</label>
-            <input type="date" name="tanggal_lahir_ibu" />
+            <label>Tanggal Lahir</label>
+            <input type="date" />
           </div>
           <div class="form-group">
-            <label>Kewarganegaraan Ibu</label>
-            <input type="text" name="kewarganegaraan_ibu" />
+            <label>Jenis Kelamin</label>
+            <select>
+              <option>Laki-laki</option>
+              <option>Perempuan</option>
+            </select>
           </div>
         </div>
+      </div>
+
+      <!-- Keterangan Tambahan -->
+      <div class="form-section">
+        <div class="section-title">KETERANGAN TAMBAHAN</div>
+        <textarea rows="4"></textarea>
+      </div>
+
+      <!-- Tanda Tangan -->
+      <div class="form-section">
+        <div class="section-title">TANDA TANGAN</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Pelapor</label>
+            <br /><br /><br /><br />
+            <p>(__________________)</p>
+          </div>
+          <div class="form-group">
+            <label>Petugas Pencatatan Sipil</label>
+            <br /><br /><br /><br />
+            <p>(__________________)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol aksi -->
+      <div class="action-buttons">
+        <button onclick="window.print()">🖨 Cetak</button>
+        <button onclick="window.history.back()">⬅ Kembali</button>
       </div>
 
       <!-- Footer -->
       <div class="footer">
         <p>Formulir F2.01 - Pencatatan Sipil Dalam Wilayah NKRI</p>
         <p>* Hanya diisi untuk WNA atau WNI bukan penduduk</p>
-        <p>** Hanya diisi untuk keperluan pencatatan kelahiran, lahir mati dan kematian</p>
+        <p>** Hanya diisi untuk pencatatan kelahiran, lahir mati, dan kematian</p>
       </div>
     </div>
-
-    <!-- Halaman 2 -->
-    <div class="container page-break">
-      <div class="header">
-        <h1>PEMERINTAH REPUBLIK INDONESIA</h1>
-        <h2>FORMULIR PELAPORAN PENCATATAN SIPIL DI DALAM WILAYAH NKRI</h2>
-        <h3>FORM F2.01 - HALAMAN 2</h3>
-      </div>
-
-      <!-- Data Anak -->
-      <div class="form-section">
-        <div class="section-title">DATA ANAK</div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>1. Nama</label>
-            <input type="text" name="nama_anak" />
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>2. Jenis Kelamin</label>
-            <div class="checkbox-group">
-              <div class="checkbox-item"><input type="radio" name="jenis_kelamin_anak" value="laki" /> Laki-laki</div>
-              <div class="checkbox-item"><input type="radio" name="jenis_kelamin_anak" value="perempuan" /> Perempuan</div>
-            </div>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>3. Tempat dilahirkan</label>
-            <div class="checkbox-group">
-              <div class="checkbox-item"><input type="radio" name="tempat_dilahirkan" value="rs" /> RS/RB</div>
-              <div class="checkbox-item"><input type="radio" name="tempat_dilahirkan" value="puskesmas" /> Puskesmas</div>
-              <div class="checkbox-item"><input type="radio" name="tempat_dilahirkan" value="polindes" /> Polindes</div>
-              <div class="checkbox-item"><input type="radio" name="tempat_dilahirkan" value="rumah" /> Rumah</div>
-              <div class="checkbox-item"><input type="radio" name="tempat_dilahirkan" value="lainnya" /> Lainnya</div>
-            </div>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>4. Tempat kelahiran</label>
-            <input type="text" name="tempat_kelahiran" />
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>5. Hari dan tanggal lahir</label>
-            <div class="form-row">
-              <div class="form-group">
-                <label>Hari</label>
-                <input type="text" name="hari_lahir" />
-              </div>
-              <div class="form-group">
-                <label>Tanggal</label>
-                <input type="number" name="tanggal_lahir" min="1" max="31" />
-              </div>
-              <div class="form-group">
-                <label>Bulan</label>
-                <input type="number" name="bulan_lahir" min="1" max="12" />
-              </div>
-              <div class="form-group">
-                <label>Tahun</label>
-                <input type="number" name="tahun_lahir" min="1900" max="2099" />
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>6. Pukul</label>
-            <input type="time" name="pukul_lahir" />
-          </div>
-          <div class="form-group">
-            <label>7. Jenis kelahiran</label>
-            <select name="jenis_kelahiran">
-              <option value="">Pilih</option>
-              <option value="tunggal">Tunggal</option>
-              <option value="kembar_2">Kembar 2</option>
-              <option value="kembar_3">Kembar 3</option>
-              <option value="kembar_4">Kembar 4</option>
-              <option value="lainnya">Lainnya</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>8. Kelahiran ke</label>
-            <input type="number" name="kelahiran_ke" min="1" />
-          </div>
-          <div class="form-group">
-            <label>9. Penolong kelahiran</label>
-            <select name="penolong_kelahiran">
-              <option value="">Pilih</option>
-              <option value="dokter">Dokter</option>
-              <option value="bidan">Bidan/Perawat</option>
-              <option value="dukun">Dukun</option>
-              <option value="lainnya">Lainnya</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>10. Berat bayi (kg)</label>
-            <input type="number" name="berat_bayi" step="0.01" min="0" />
-          </div>
-          <div class="form-group">
-            <label>11. Panjang bayi (cm)</label>
-            <input type="number" name="panjang_bayi" step="0.1" min="0" />
-          </div>
-        </div>
-      </div>
-
-      <!-- Footer -->
-      <div class="footer">
-        <p>Formulir F2.01 - Pencatatan Sipil Dalam Wilayah NKRI</p>
-      </div>
-    </div>
-
-    <!-- Tambahkan halaman-halaman berikutnya sesuai kebutuhan -->
   </body>
 </html>
