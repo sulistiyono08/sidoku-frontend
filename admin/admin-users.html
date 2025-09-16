@@ -51,7 +51,7 @@
         font-weight: normal;
       }
 
-      /* Navbar */
+      /* Navbar Utama */
       nav {
         background-color: #fff;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -93,6 +93,33 @@
         width: 100%;
       }
 
+      /* Navbar Sekunder (User) */
+      .sub-nav {
+        background-color: #e9eef9;
+        border-radius: 8px;
+        display: flex;
+        margin-bottom: 25px;
+        overflow: hidden;
+      }
+      .sub-nav a {
+        flex: 1;
+        text-align: center;
+        padding: 12px;
+        text-decoration: none;
+        color: #1a3a8f;
+        font-weight: 600;
+        border-right: 1px solid #d0d7eb;
+        transition: background 0.3s;
+      }
+      .sub-nav a:last-child {
+        border-right: none;
+      }
+      .sub-nav a:hover,
+      .sub-nav a.active {
+        background: #1a3a8f;
+        color: white;
+      }
+
       /* Main */
       .main-content {
         padding: 40px 0;
@@ -101,7 +128,7 @@
       .page-title {
         color: #1a3a8f;
         font-size: 26px;
-        margin-bottom: 25px;
+        margin-bottom: 20px;
         border-bottom: 2px solid #e0e0e0;
         padding-bottom: 10px;
         display: flex;
@@ -119,8 +146,17 @@
         box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
         margin-bottom: 30px;
       }
+      .form-card h3 {
+        margin-bottom: 20px;
+        color: #1a3a8f;
+      }
+      .form-row {
+        display: flex;
+        gap: 20px;
+      }
       .form-group {
         margin-bottom: 15px;
+        flex: 1;
       }
       .form-group label {
         font-weight: bold;
@@ -257,25 +293,35 @@
     <main class="container main-content">
       <h2 class="page-title"><i class="fas fa-users"></i> Kelola User</h2>
 
+      <!-- Sub Navbar -->
+      <div class="sub-nav">
+        <a href="admin-users.html" class="active"><i class="fas fa-user-plus"></i> Tambah User</a>
+        <a href="admin-daftaruser.html"><i class="fas fa-list"></i> Daftar User</a>
+      </div>
+
       <!-- Form Tambah User -->
-      <div class="form-card">
+      <div class="form-card" id="form-user">
         <h3><i class="fas fa-user-plus"></i> Tambah User Baru</h3>
         <form>
-          <div class="form-group">
-            <label for="nama">Nama Lengkap</label>
-            <input type="text" id="nama" class="form-control" placeholder="Masukkan Nama Lengkap" required />
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nama">Nama Lengkap</label>
+              <input type="text" id="nama" class="form-control" placeholder="Masukkan Nama Lengkap" required />
+            </div>
+            <div class="form-group">
+              <label for="nik">NIK</label>
+              <input type="text" id="nik" class="form-control" placeholder="Masukkan NIK" required />
+            </div>
           </div>
-          <div class="form-group">
-            <label for="nik">NIK</label>
-            <input type="text" id="nik" class="form-control" placeholder="Masukkan NIK" required />
-          </div>
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" class="form-control" placeholder="Masukkan Email" required />
-          </div>
-          <div class="form-group">
-            <label for="password">Password</label>
-            <input type="password" id="password" class="form-control" placeholder="Masukkan Password" required />
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" class="form-control" placeholder="Masukkan Email" required />
+            </div>
+            <div class="form-group">
+              <label for="password">Password</label>
+              <input type="password" id="password" class="form-control" placeholder="Masukkan Password" required />
+            </div>
           </div>
           <div class="form-group">
             <label for="role">Role User</label>
@@ -288,44 +334,6 @@
           <button type="submit" class="btn-submit"><i class="fas fa-save"></i> Simpan</button>
         </form>
       </div>
-
-      <!-- Tabel User -->
-      <table>
-        <thead>
-          <tr>
-            <th>No</th>
-            <th>Nama</th>
-            <th>NIK</th>
-            <th>Email</th>
-            <th>Role</th>
-            <th>Aksi</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>1</td>
-            <td>Budi Santoso</td>
-            <td>3514123456780001</td>
-            <td>budi@example.com</td>
-            <td>Admin</td>
-            <td>
-              <a href="#" class="btn-action"><i class="fas fa-edit"></i> Edit</a>
-              <a href="#" class="btn-action"><i class="fas fa-trash"></i> Hapus</a>
-            </td>
-          </tr>
-          <tr>
-            <td>2</td>
-            <td>Siti Aminah</td>
-            <td>3514123456780002</td>
-            <td>siti@example.com</td>
-            <td>Operator</td>
-            <td>
-              <a href="#" class="btn-action"><i class="fas fa-edit"></i> Edit</a>
-              <a href="#" class="btn-action"><i class="fas fa-trash"></i> Hapus</a>
-            </td>
-          </tr>
-        </tbody>
-      </table>
     </main>
 
     <!-- Footer -->

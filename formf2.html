@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formulir F2.01 - Pengajuan Akta Kematian</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+        background-color: #f9f9f9;
+      }
+      h1,
+      h2 {
+        text-align: center;
+        color: #1a3a8f;
+      }
+      .form-container {
+        background: #fff;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        max-width: 900px;
+        margin: auto;
+      }
+      .form-group {
+        margin-bottom: 15px;
+      }
+      .form-group label {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 6px;
+      }
+      .form-control {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+      }
+      .form-row {
+        display: flex;
+        gap: 20px;
+      }
+      .form-row .form-group {
+        flex: 1;
+      }
+      .btn {
+        background: #1a3a8f;
+        color: #fff;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 6px;
+        font-size: 15px;
+        cursor: pointer;
+        margin-top: 15px;
+      }
+      .btn:hover {
+        background: #14307a;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-container">
+      <h1>FORMULIR F-2.01</h1>
+      <h2>Permohonan Pencatatan Peristiwa Penting Kematian</h2>
+      <hr />
+      <br />
+
+      <!-- Data Jenazah -->
+      <h3>Data Jenazah</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" class="form-control" placeholder="Nama almarhum/almarhumah" required />
+        </div>
+        <div class="form-group">
+          <label>NIK</label>
+          <input type="text" class="form-control" placeholder="Nomor Induk Kependudukan" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Jenis Kelamin</label>
+          <select class="form-control">
+            <option>Laki-laki</option>
+            <option>Perempuan</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tanggal Lahir</label>
+          <input type="date" class="form-control" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Tanggal Kematian</label>
+          <input type="date" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label>Tempat Kematian</label>
+          <input type="text" class="form-control" placeholder="Contoh: RSUD Tuban / Rumah" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Penyebab Kematian</label>
+        <input type="text" class="form-control" placeholder="Sakit / Kecelakaan / dll" />
+      </div>
+
+      <!-- Data Pelapor -->
+      <h3>Data Pelapor</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" class="form-control" placeholder="Nama pelapor" required />
+        </div>
+        <div class="form-group">
+          <label>NIK</label>
+          <input type="text" class="form-control" placeholder="Nomor Induk Kependudukan" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Hubungan dengan Jenazah</label>
+          <input type="text" class="form-control" placeholder="Contoh: Anak / Suami / Istri" required />
+        </div>
+        <div class="form-group">
+          <label>No. Telepon</label>
+          <input type="text" class="form-control" placeholder="Nomor HP yang bisa dihubungi" />
+        </div>
+      </div>
+
+      <!-- Data Saksi -->
+      <h3>Data Saksi</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nama Saksi 1</label>
+          <input type="text" class="form-control" placeholder="Nama saksi 1" />
+        </div>
+        <div class="form-group">
+          <label>NIK Saksi 1</label>
+          <input type="text" class="form-control" placeholder="NIK saksi 1" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nama Saksi 2</label>
+          <input type="text" class="form-control" placeholder="Nama saksi 2" />
+        </div>
+        <div class="form-group">
+          <label>NIK Saksi 2</label>
+          <input type="text" class="form-control" placeholder="NIK saksi 2" />
+        </div>
+      </div>
+
+      <button type="submit" class="btn">Ajukan Permohonan</button>
+    </div>
+  </body>
+</html>
